@@ -18,8 +18,9 @@
 /* =====================================================================
    المرحلة 4 (2026-12-04): بديل مطابق المقاسات لخط ثمانية أثناء التحميل.
    خط ثمانية يبقى بـ font-display:swap. قبل وصوله كان المتصفح يرسم العناوين
-   بـ PingARLT الثقيل (وزن 800/900) فيحمّل ملفاً إضافياً (~51KB) لا يُستعمل بعد
-   ثوانٍ، ويتغير عرض النص عند التبديل فيتحرك ما تحته (0.061 في صفحة المنتج).
+   بـ PingARLT الثقيل (وزن 800/900)، وعرضه أضيق كثيراً من ثمانية مع الأحرف
+   المرسلة، فتنكسر الأسطر بشكل مختلف ويتحرك ما تحتها عند التبديل (0.061 في
+   صفحة المنتج).
    البديل هنا: ملف PingARLT-Bold نفسه الذي يحمّله الثيم دائماً (نفس الرابط،
    فلا طلب جديد)، مضبوطاً ليأخذ مقاسات ثمانية:
    - العمودية من جداول الخطين: ثمانية ascent 1000 / descent 250 / gap 0 من 1000،
@@ -1389,6 +1390,36 @@ body:has(#product-1274466384,#product-330839560) salla-breadcrumb{display:block;
 body:has(#product-1274466384,#product-330839560) .s-breadcrumb-wrapper{flex-wrap:nowrap;overflow:hidden}
 body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item{white-space:nowrap;flex-shrink:0}
 body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item:last-child{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* =====================================================================
+   المرحلة 4 (2026-12-04): CLS صفحة التصنيف «برامج بلس» (c487201302).
+   PageSpeed: ‏1.008 جوال و0.58–0.61 كمبيوتر. السبب: قائمة المنتجات
+   salla-products-list تصل من الخادم فارغة، ثم يجلب سكربتها المنتجين، فتدفع
+   قسم الآراء والتذييل للأسفل. وقسم الآراء نفسه يتقلص ثم يكبر عند تهيئة السلايدر.
+   الحل حجز المساحة فقط ما دام المحتوى غائباً، ثم يزول الحجز تلقائياً:
+   - قبل التهيئة (بلا class ‏hydrated): القائمة شبكة بنفس قالب البطاقات، فيها
+     عنصران زائفان بارتفاع البطاقة، فتأخذ نفس عدد الأعمدة في كل عرض.
+   - بعد التهيئة وقبل وصول المنتجات: الغلاف .s-products-list-wrapper فارغ تماماً
+     فيطابقه ‎:empty‎ في كل المتصفحات (بلا ‎:has‎)، ويحمل نفس العنصرين.
+   القيم مقيسة: البطاقة 439.4px، والفجوة 18px، وتحت الغلاف 32px هامش + 26px سطر الحالة.
+   الحجز مقيّد بهذا التصنيف لأن عدد منتجاته 2. إن تغيّر العدد يبقى الأثر أصغر من اليوم.
+   ===================================================================== */
+salla-products-list[source-value="487201302"]:not(.hydrated){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,280px));justify-content:center;gap:18px;padding-bottom:58px}
+salla-products-list[source-value="487201302"]:not(.hydrated)::before,
+salla-products-list[source-value="487201302"]:not(.hydrated)::after,
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty::before,
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty::after{content:"";display:block;height:439.4px}
+/* في هذه المرحلة سطر الحالة (26px) لم يُرسم بعد، فنضيفه حشوةً للغلاف الفارغ وحده */
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty{padding-bottom:26px}
+/* قسم الآراء في صفحة التصنيف: يُرسم 288px ثم يتقلص إلى 72px قبل تهيئة السلايدر ثم يصير 300–428px.
+   نحجز أقل ارتفاع نهائي مقيس في كل نطاق عرض، فالتغير الباقي نمو صغير لا انهيار ثم قفزة. */
+.product-index .s-block--testimonials salla-slider:not(.hydrated){display:block;min-height:300px}
+@media (min-width:768px){.product-index .s-block--testimonials salla-slider:not(.hydrated){min-height:356px}}
+/* مسار التنقل (salla-breadcrumb) يُبنى بالـJS فيزيد 20px ويدفع الصفحة كلها (مقيس في التصنيف 0.020).
+   min-height وحده لا يغيّر شكله، ويعمل بأصناف body بلا :has، فيغطي أيضاً متصفحات iOS القديمة
+   في صفحتي الآيفون والآيباد حيث قاعدة المرحلة 2 مكتوبة بـ:has. */
+.product-index salla-breadcrumb,.product-single salla-breadcrumb{display:block;min-height:20px}
 /* هياكل تحميل تظهر لحظة ثم تختفي لأن القسم فارغ: «يُشترى معاً» (442px) وبدائل نفاد المخزون (23px).
    نخفي الهيكل فقط، والقسم نفسه يظهر عادي لو صار فيه محتوى. */
 :is(#product-1274466384,#product-330839560) .s-bought-together-skeleton{display:none}
@@ -1435,6 +1466,9 @@ body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item:last-child{f
  --fs:clamp(30px,6.2vw,62px);
  padding-top:clamp(82px,10vw,130px) !important;margin-top:0 !important;
  background:none !important;text-align:center;font-family:var(--font-main)}
+/* قالب «صور مربعة» يضع data-animate="fade-up" حتى مع إيقاف «أنيميشن ملاك»، فيبدأ القسم شفافاً
+   (opacity:0) إلى أن يضيف سكربت الثيم in-view، وهو مؤجَّل بـRocket Loader. الهيرو يجب أن يظهر من أول رسم. */
+.s-block.lp-h[data-animate]{opacity:1 !important;transform:none !important;animation:none !important;transition:none !important}
 .s-block.lp-h > .container{padding-inline:16px}
 .lp-h .s-block__title{display:block;margin:0 !important;padding:0 !important}
 
@@ -1523,19 +1557,21 @@ body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item:last-child{f
 .lp-h .lp-h-mq{flex:0 0 100%;direction:ltr;overflow:hidden !important;margin-top:calc(clamp(36px,5vw,56px) - 11px);
  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%);
  mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%)}
-.lp-h .lp-h-mq .box-img,.lp-h .lp-h-mq .text-wrapper{--h:64px;--w:960px;display:block;height:var(--h);position:relative !important;overflow:hidden;border-radius:0}
-.lp-h .lp-h-mq .text-wrapper{margin-top:14px}
-.lp-h .lp-h-mq .text-wrapper > *{display:none}
-.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .text-wrapper::before{content:"";position:absolute;top:0;left:0;height:100%;
+/* الصفّان مرسومان كعنصرين زائفين داخل .box-img: القالب لا يرسم .text-wrapper إذا كان النص الفرعي فارغاً،
+   ولا نضع نصاً مخفياً لأجله. كل صف يتحرك بـtransform فقط (على المركّب لا الخيط الرئيسي). */
+.lp-h .lp-h-mq .box-img{--h:64px;--w:960px;--g:14px;display:block;height:calc(var(--h) * 2 + var(--g));position:relative !important;overflow:hidden;border-radius:0}
+.lp-h .lp-h-mq .text-wrapper{display:none !important}
+.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .box-img::after{content:"";position:absolute;left:0;height:var(--h);
  width:calc(100% + var(--w));background-repeat:repeat-x;background-size:var(--w) var(--h);background-position:left center;
- background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@25ccfdb5e7cb7a617c85ebb01a2defe53b70a337/opt/strips/apps-row1.webp) type("image/webp"),url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png) type("image/png"));
  animation:lp-slide-v2 46s linear infinite}
-.lp-h .lp-h-mq .text-wrapper::before{
+.lp-h .lp-h-mq .box-img::before{top:0;
+ background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@25ccfdb5e7cb7a617c85ebb01a2defe53b70a337/opt/strips/apps-row1.webp) type("image/webp"),url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png) type("image/png"))}
+.lp-h .lp-h-mq .box-img::after{top:calc(var(--h) + var(--g));
  background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@25ccfdb5e7cb7a617c85ebb01a2defe53b70a337/opt/strips/apps-row2.webp) type("image/webp"),url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png) type("image/png"));
  animation-direction:reverse;animation-duration:58s}
-.lp-h .lp-h-mq:hover .box-img::before,.lp-h .lp-h-mq:hover .text-wrapper::before{animation-play-state:paused}
-@media (max-width:640px){.lp-h .lp-h-mq .box-img,.lp-h .lp-h-mq .text-wrapper{--h:52px;--w:780px}.lp-h .lp-h-mq .text-wrapper{margin-top:10px}}
+.lp-h .lp-h-mq:hover .box-img::before,.lp-h .lp-h-mq:hover .box-img::after{animation-play-state:paused}
+@media (max-width:640px){.lp-h .lp-h-mq .box-img{--h:52px;--w:780px;--g:10px}}
 @media (prefers-reduced-motion:reduce){
- .lp-h h2::before,.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .text-wrapper::before{animation:none}
+ .lp-h h2::before,.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .box-img::after{animation:none}
  .lp-h .lp-h-b1 .btn:hover,.lp-h .lp-h-b2 .btn:hover{transform:none}
 }

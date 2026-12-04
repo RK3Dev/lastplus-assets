@@ -1064,6 +1064,20 @@ body:has(#product-1274466384,#product-330839560) .s-breadcrumb-wrapper{flex-wrap
 body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item{white-space:nowrap;flex-shrink:0}
 body:has(#product-1274466384,#product-330839560) .s-breadcrumb-item:last-child{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 
+salla-products-list[source-value="487201302"]:not(.hydrated){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,280px));justify-content:center;gap:18px;padding-bottom:58px}
+salla-products-list[source-value="487201302"]:not(.hydrated)::before,
+salla-products-list[source-value="487201302"]:not(.hydrated)::after,
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty::before,
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty::after{content:"";display:block;height:439.4px}
+
+salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty{padding-bottom:26px}
+
+.product-index .s-block--testimonials salla-slider:not(.hydrated){display:block;min-height:300px}
+@media (min-width:768px){.product-index .s-block--testimonials salla-slider:not(.hydrated){min-height:356px}}
+
+.product-index salla-breadcrumb,.product-single salla-breadcrumb{display:block;min-height:20px}
+
 :is(#product-1274466384,#product-330839560) .s-bought-together-skeleton{display:none}
 :is(#product-1274466384,#product-330839560) .s-block--bundle-out-of-stock-alternative .twilight-skeleton{display:none}
 
