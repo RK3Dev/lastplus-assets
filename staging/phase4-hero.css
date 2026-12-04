@@ -1,0 +1,119 @@
+/* =====================================================================
+   المرحلة 4 (2026-12-04): الهيرو من الخادم.
+   بلوك «محتوى HTML» يُرسم بالجافاسكربت بعد سلسلة من 4 ملفات، فيتأخر ظهوره.
+   البديل مكوّن «صور مربعة (ملاك)» بوضع الشبكة، وهو HTML ثابت يصل مع الصفحة:
+     h2       = الجملة كاملة (للقارئ الآلي والمحركات)، ويُرسم مرئياً هنا صندوق الكلمات
+     p        = «10 آلاف»، وتكمله «تطبيق» من ::after
+     عنصر 1   = الفقرة كاملة
+     عنصر 2,3 = زرا الآيفون والآيباد، رابطان حقيقيان يعملان قبل أي سكربت
+     عنصر 4   = حامل صفّي الماركي
+   لا سكربت ولا استبدال: كل التحريك CSS يعمل على نفس العناصر من أول رسم.
+   صور العناصر مطلوبة في المكوّن فنخفيها، ومحمّلها كسول (data-src) فلا تُطلب أبداً.
+   القيم منسوخة من قواعد ‎.lp-hero‎ الحالية ليتطابق الشكل.
+   ===================================================================== */
+.s-block.lp-h{--lp-ink:#191820;--lp-primary:#624be7;--lp-plum:#3c315b;
+ --fs:clamp(30px,6.2vw,62px);
+ padding:clamp(82px,10vw,130px) 0 0 !important;margin-top:0 !important;
+ background:none !important;text-align:center;font-family:var(--font-main)}
+.s-block.lp-h > .container{padding-inline:16px}
+.lp-h .s-block__title{display:block;margin:0 !important;padding:0 !important}
+
+/* ـــ العنوان: البادج ثم السطر ثم صندوق الكلمات ـــ */
+.lp-h .s-block__title > div{display:grid;grid-template-columns:auto;justify-content:center;justify-items:center;
+ row-gap:calc(var(--fs) * .06)}
+.lp-h .s-block__title > div::before{grid-row:2;
+ content:"افتح كل المزايا في";content:"افتح كل المزايا في" / "";
+ font-family:var(--lp-display);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:var(--fs);line-height:1.2;letter-spacing:-.01em;color:var(--lp-ink)}
+@media (min-width:1200px){
+ .lp-h .s-block__title > div{grid-template-columns:auto auto;column-gap:calc(var(--fs) * .28);align-items:center}
+ .lp-h .s-block__title > div > p{grid-column:1 / -1}
+ .lp-h .s-block__title > div::before{grid-column:2}
+ .lp-h .s-block__title > div > h2{grid-column:1;grid-row:2}
+}
+
+/* الصندوق هو h2 نفسه: نصه الكامل يبقى في الصفحة ويُقرأ، ويُرسم مكانه شريط الكلمات */
+.lp-h h2{grid-row:3;position:relative;overflow:hidden;isolation:isolate;
+ width:calc(var(--fs) * 7.3) !important;max-width:100%;height:calc(var(--fs) * 1.66);
+ margin:0 !important;padding:0 !important;border-radius:calc(var(--fs) * .28);
+ background:var(--lp-primary);font-size:0 !important;line-height:0;color:transparent !important}
+/* سطر فارغ بين كل كلمتين: تخرج الكلمة للأعلى ثم تدخل التالية من الأسفل، بنفس توقيت lp-word-v2 */
+.lp-h h2::before{
+ content:"انستقرام\A\A واتساب\A\A تيك توك\A\A يوتيوب\A\A سناب شات\A\A ألعابك\A\A انستقرام";
+ content:"انستقرام\A\A واتساب\A\A تيك توك\A\A يوتيوب\A\A سناب شات\A\A ألعابك\A\A انستقرام" / "";
+ position:absolute;left:0;right:0;top:calc(var(--fs) * -.05);
+ white-space:pre;text-align:center;color:#fff;
+ font-family:var(--lp-display);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:var(--fs);line-height:1.66;letter-spacing:-.01em;
+ animation:lp-h-rot 14.4s cubic-bezier(.16,1,.3,1) infinite}
+/* كل كلمة 2.4s: ثبات 1.228s، خروج 0.672s، دخول التالية 0.5s. الإزاحة بأسطر الشريط. */
+@keyframes lp-h-rot{
+ 0%,8.528%{transform:translateY(0)}
+ 13.194%{transform:translateY(-8.3333%)}
+ 16.667%,25.194%{transform:translateY(-16.6667%)}
+ 29.861%{transform:translateY(-25%)}
+ 33.333%,41.861%{transform:translateY(-33.3333%)}
+ 46.528%{transform:translateY(-41.6667%)}
+ 50%,58.528%{transform:translateY(-50%)}
+ 63.194%{transform:translateY(-58.3333%)}
+ 66.667%,75.194%{transform:translateY(-66.6667%)}
+ 79.861%{transform:translateY(-75%)}
+ 83.333%,91.861%{transform:translateY(-83.3333%)}
+ 96.528%{transform:translateY(-91.6667%)}
+ 100%{transform:translateY(-100%)}
+}
+
+/* ـــ البادج ـــ */
+.lp-h .s-block__title > div > p{grid-row:1;width:auto !important;
+ display:inline-flex !important;align-items:center;gap:10px;
+ background:#fff;border:1px solid rgba(60,49,91,.13);border-radius:100px;
+ padding-block:clamp(4px,1.2vw,5px) !important;
+ padding-inline:clamp(5px,1.4vw,6px) clamp(12px,3.6vw,15px) !important;
+ margin:0 0 calc(clamp(22px,3.4vw,30px) - var(--fs) * .06) !important;
+ box-shadow:0 1px 2px rgba(60,49,91,.06),0 4px 14px rgba(60,49,91,.05);
+ font-size:clamp(12px,3.2vw,13px);line-height:1.5;
+ color:var(--lp-primary) !important;font-weight:700 !important;font-variant-numeric:tabular-nums}
+.lp-h .s-block__title > div > p::before{--s:clamp(22px,5.8vw,24px);content:"";flex:none;
+ width:calc(var(--s) * 4.2 + 4px);height:calc(var(--s) + 4px);margin:-2px;
+ background:url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@09b6a8556d882059805c56f7ede76d1301933514/opt/hero/stack-5.png) center / 100% 100% no-repeat;
+ background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@09b6a8556d882059805c56f7ede76d1301933514/opt/hero/stack-5.webp) type("image/webp"),url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@09b6a8556d882059805c56f7ede76d1301933514/opt/hero/stack-5.png) type("image/png"))}
+/* الفجوة 10px للأيقونات وحدها، فنعيد بين الرقم والكلمة مسافة نصية عادية */
+.lp-h .s-block__title > div > p::after{content:"تطبيق";color:var(--lp-ink);font-weight:500 !important;margin-inline-start:calc(.25em - 10px)}
+
+/* ـــ الفقرة والأزرار والماركي: الشبكة تصير صفاً مرناً ـــ */
+.lp-h .square-grid{display:flex !important;flex-wrap:wrap;justify-content:center;gap:11px !important;margin:0 !important}
+.lp-h .banner-square{position:static !important;overflow:visible !important;flex:none;width:auto;filter:none !important}
+.lp-h .banner-square > a,.lp-h .box-img img{display:none !important}
+.lp-h .text-wrapper{position:static !important;padding:0 !important;background:none !important;inset:auto !important}
+.lp-h .lp-h-p{flex:0 0 100%}
+.lp-h .lp-h-p .box-img{display:none}
+.lp-h .lp-h-p p{margin:clamp(18px,2.4vw,24px) auto calc(clamp(28px,3.4vw,34px) - 11px) !important;max-width:48ch;
+ color:var(--lp-plum) !important;font-size:clamp(15px,1.9vw,18px) !important;line-height:1.75;font-weight:400 !important}
+.lp-h .lp-h-b1 .btn,.lp-h .lp-h-b2 .btn{display:inline-flex !important;align-items:center;justify-content:center;margin:0 !important;
+ font-family:var(--font-main);font-weight:600 !important;font-size:15.5px;line-height:1.5;
+ border-radius:100px !important;min-height:48px;padding:12px 30px !important;text-decoration:none;
+ border:1px solid transparent;box-shadow:none;transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lp-h .lp-h-b1 .btn span,.lp-h .lp-h-b2 .btn span{font-size:inherit !important;width:auto}
+.lp-h .lp-h-b1 .btn,.lp-h .lp-h-b1 .btn:hover{background:var(--lp-primary) !important;color:#fff !important}
+.lp-h .lp-h-b2 .btn,.lp-h .lp-h-b2 .btn:hover{background:#fff !important;color:var(--lp-ink) !important;border-color:rgba(98,75,231,.30) !important}
+.lp-h .lp-h-b1 .btn:hover,.lp-h .lp-h-b2 .btn:hover{transform:scale(1.02)}
+
+.lp-h .lp-h-mq{flex:0 0 100%;direction:ltr;overflow:hidden !important;margin-top:calc(clamp(36px,5vw,56px) - 11px);
+ -webkit-mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%);
+ mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.lp-h .lp-h-mq .box-img,.lp-h .lp-h-mq .text-wrapper{--h:64px;--w:960px;display:block;height:var(--h);position:relative !important;overflow:hidden;border-radius:0}
+.lp-h .lp-h-mq .text-wrapper{margin-top:14px}
+.lp-h .lp-h-mq .text-wrapper > *{display:none}
+.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .text-wrapper::before{content:"";position:absolute;top:0;left:0;height:100%;
+ width:calc(100% + var(--w));background-repeat:repeat-x;background-size:var(--w) var(--h);background-position:left center;
+ background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@25ccfdb5e7cb7a617c85ebb01a2defe53b70a337/opt/strips/apps-row1.webp) type("image/webp"),url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png) type("image/png"));
+ animation:lp-slide-v2 46s linear infinite}
+.lp-h .lp-h-mq .text-wrapper::before{
+ background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);background-image:image-set(url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@25ccfdb5e7cb7a617c85ebb01a2defe53b70a337/opt/strips/apps-row2.webp) type("image/webp"),url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png) type("image/png"));
+ animation-direction:reverse;animation-duration:58s}
+.lp-h .lp-h-mq:hover .box-img::before,.lp-h .lp-h-mq:hover .text-wrapper::before{animation-play-state:paused}
+@media (max-width:640px){.lp-h .lp-h-mq .box-img,.lp-h .lp-h-mq .text-wrapper{--h:52px;--w:780px}.lp-h .lp-h-mq .text-wrapper{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){
+ .lp-h h2::before,.lp-h .lp-h-mq .box-img::before,.lp-h .lp-h-mq .text-wrapper::before{animation:none}
+ .lp-h .lp-h-b1 .btn:hover,.lp-h .lp-h-b2 .btn:hover{transform:none}
+}
