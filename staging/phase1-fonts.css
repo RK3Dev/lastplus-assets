@@ -1,0 +1,1349 @@
+/* =====================================================================
+   لاست بلس، تخصيص ثيم ملاك (ANGEL)
+   يُلصق في: تخصيص متقدم ← تخصيص باستخدام CSS
+   باليت فانتوم الرسمية. لايت مود ثابت.
+   ===================================================================== */
+
+/* خط ثمانية الرقمي، وهو thmanyah Sans لا السيرف، بوزن ثقيل.
+   @font-face يعمل في أي موضع من الملف، بعكس @import الذي يُشترط أن يكون أول شيء،
+   لهذا يُحمّل من هنا فيغطي كل الصفحات لا الرئيسية وحدها.
+   تعريف مباشر للخط المستخدم في العناوين دون استدعاء ملف CSS وسيط. */
+@font-face{
+  font-family:'Thmanyah Sans';
+  src:url('https://cdn.jsdelivr.net/gh/engdawood/thmanyah-font-web@4266a9d/fonts/thmanyah-sans/woff2/thmanyah-sans-Black.woff2') format('woff2');
+  font-weight:700 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* ---------- 1. المتغيرات، وهي الرافعة الأساسية ---------- */
+:root{
+  /* باليت فانتوم */
+  /* ــــ سُلّم الأساسي، كله على صبغة 249° ــــ
+     من الأغمق للأفتح. القاعدة: الأساسي وما دونه نصه أبيض،
+     وما فوقه (اللافندر فما أفتح) نصه حبر. */
+  --lp-primary-d:#5138d4;   /* الهوفر · مع الأبيض 7.33 */
+  --lp-primary:#624be7;     /* كل فعل وتأكيد · مع الأبيض 5.71، ومع الحبر 2.99 فلا تضعه */
+  --lp-lav:#ab9ff2;         /* تِنت متوسط · مع الحبر 7.52 */
+  --lp-lav-soft:#ded9fc;    /* تِنت فاتح · مع الحبر 12.94 */
+  --lp-primary-l:#efedfd;   /* أخف تِنت، لخلفيات هادئة · مع الحبر 15.26 */
+
+  /* ــــ المحايدات، بُرِّدت إلى صبغة الأساسي نفسها ــــ
+     كانت عند 40-43° أي رمادياً دافئاً مصفرّاً، وهو أظهر تنافر في الباليتة
+     بجانب بنفسجي بارد. الفرق في الإضاءة لا يتجاوز 4% فالتغيير هادئ،
+     لكن حرارة الصفحة كلها تتوحّد. */
+  --lp-ink:#191820;      /* كان #1c1c1c رمادياً محايداً · على الأرضية 17.09 */
+  --lp-plum:#3c315b;     /* النص الثانوي، كان في العائلة أصلاً (256°) */
+  --lp-ground:#fcfbff;   /* أرضية الصفحة */
+  --lp-paper:#fbfbfe;    /* كان #fffdf8 دافئاً */
+  --lp-g1:#e3e1ea;       /* كان #e8e6e2 */
+  --lp-g2:#cac9d4;       /* كان #d2d0cc */
+
+  /* ــــ اللمسات: صبغاتها بعيدة عمداً، فهي نقاط انتباه لا عائلة ــــ */
+  --lp-green:#2ec08b;
+  --lp-orange:#ff7243;
+  --lp-yellow:#ffd13f;
+  --lp-pink:#ffdadc;
+
+  /* إعادة تعريف متغيرات الثيم */
+  --color-primary:var(--lp-primary);
+  --color-primary-dark:var(--lp-primary-d);
+  --color-primary-light:var(--lp-primary-l);
+  --color-primary-reverse:var(--lp-plum);
+  --color-primary-d:var(--lp-primary-d);
+  --color-primary-l:var(--lp-primary-l);
+
+  /* نص الأزرار أبيض الآن، لأن الأساسي داكن. والحبر عليه 2.99 ولا يمر. */
+  --text-btn:#ffffff;
+
+  --bg-color:var(--lp-ground);
+  --header-bg:#ffffff;   /* الأسطح كلها بيضاء صافية، والأرضية وحدها ملوّنة بخفة */
+  --menu-bg:#ffffff;
+  --footer-bg:#ffffff;
+
+  --main-text-color:var(--lp-ink);
+  --main-text-color-dark:var(--lp-ink);
+  --color-text:var(--lp-plum);
+  --color-grey:var(--lp-g1);
+  --color-light-grey:var(--lp-g1);
+
+  /* الأحرف المرسلة تُفعّل بوسم salt، وهو ما يوثّقه موقع ثمانية الرسمي */
+  --lp-display:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+  --lp-swash:'salt' 1;
+
+  --font-main:'PingARLT', system-ui, sans-serif;
+  --font-secondary:'PingARLT', system-ui, sans-serif;
+
+  --lp-r-lg:24px;
+  --lp-r-md:16px;
+  /* الحدود مصبوغة بالبرقوقي لا بالأسود، بألفا أعلى قليلاً
+     لتبقى بنفس الوزن البصري السابق */
+  --lp-line:rgba(60,49,91,.13);
+  --lp-line-2:rgba(60,49,91,.22);
+}
+
+/* ---------- 2. الأرضية والنص ---------- */
+body{
+  background:var(--lp-ground);
+  color:var(--lp-ink);
+  font-family:var(--font-main);
+}
+
+/* ---------- 3. الطباعة: خط عرض للعناوين ---------- */
+/* كل أوزان الخط هنا بـ !important لسبب واحد: ثيم ملاك يحوي القاعدة الكاسحة
+   *,:after,:before{font-weight:inherit!important}
+   فتُلغي أي وزن نضعه مهما علت خصوصيته. هذا سبب بقاء العناوين غير عريضة. */
+h1,h2,h3,h4,
+.s-block__title,
+.divider-title,
+.centered-title{
+  font-family:var(--lp-display);
+  font-weight:900 !important;
+  font-feature-settings:var(--lp-swash);
+  letter-spacing:-.02em;
+}
+.s-block__title{color:var(--lp-ink)}
+
+/* ---------- 4. الأزرار ---------- */
+.s-button-primary,
+.btn--primary,
+button.btn-primary{
+  background:var(--lp-primary) !important;
+  color:#fff !important;
+  border-color:transparent !important;
+  border-radius:100px !important;
+  font-family:'PingARLT',system-ui,sans-serif;
+  font-weight:600 !important;
+  min-height:46px;
+}
+.s-button-primary:hover,
+.btn--primary:hover{
+  background:var(--lp-primary-d) !important;
+  color:#fff !important;
+}
+salla-add-product-button .s-button-primary{width:100%}
+
+/* أي زر ثانوي أو محدد */
+.btn--outline,
+.s-button-outline{
+  border-radius:100px !important;
+  border-color:var(--lp-line-2) !important;
+  color:var(--lp-ink) !important;
+}
+
+/* ---------- 5. بطاقة المنتج ---------- */
+.s-product-card-entry{
+  background:#ffffff;
+  border:1px solid var(--lp-line);
+  border-radius:var(--lp-r-lg);
+  overflow:hidden;
+  transition:border-color .18s ease, transform .18s cubic-bezier(.16,1,.3,1);
+}
+.s-product-card-entry:hover{
+  border-color:var(--lp-line-2);
+  transform:translateY(-2px);
+}
+.s-product-card-image{border-radius:var(--lp-r-md)}
+.s-product-card-content-title,
+.s-product-card-content-title a{
+  font-family:'PingARLT',system-ui,sans-serif;
+  font-weight:600 !important;
+  color:var(--lp-ink);
+}
+.s-product-card-content-subtitle{color:var(--lp-plum)}
+.s-product-card-price{
+  font-family:'PingARLT',system-ui,sans-serif;
+  font-weight:700 !important;
+  color:var(--lp-ink);
+  font-variant-numeric:tabular-nums;
+}
+.s-product-card-sale-price{
+  color:var(--lp-plum);
+  font-variant-numeric:tabular-nums;
+}
+/* شارة العرض: سطح وردي بنص حبر، تباين 13.24 */
+.s-product-card-promotion-title{
+  background:var(--lp-pink) !important;
+  color:var(--lp-ink) !important;
+  border-radius:100px;
+  font-family:'PingARLT',system-ui,sans-serif;
+  font-weight:600 !important;
+}
+/* شارة نفاد الكمية: برتقالي بنص حبر، تباين 6.28 */
+.s-product-card-out-badge{
+  background:var(--lp-orange) !important;
+  color:var(--lp-ink) !important;
+  border-radius:100px;
+  font-weight:600 !important;
+}
+.s-product-card-out-of-stock{opacity:.72}
+.s-product-card-rating{color:var(--lp-plum)}
+.s-product-card-wishlist-btn{
+  background:var(--lp-paper);
+  border:1px solid var(--lp-line);
+  border-radius:100px;
+}
+
+/* ---------- 6. إيقاع الأقسام ---------- */
+.s-block__title{margin-bottom:clamp(16px,2.4vw,26px)}
+
+/* ---------- 7. الهيدر والتذييل ---------- */
+/* الأسطح بيضاء صافية، والأرضية وحدها ملوّنة بخفة، فيبقى الهيدر متميزاً عنها */
+.store-header{
+  background:var(--header-bg);
+  border-bottom:1px solid var(--lp-line);
+}
+.store-footer{
+  background:#ffffff;
+  border-top:1px solid var(--lp-line);
+}
+
+/* ---------- 8. الحقول ---------- */
+input[type="text"],input[type="email"],input[type="tel"],
+input[type="search"],input[type="number"],textarea,select{
+  border-radius:100px !important;
+  border-color:var(--lp-line-2) !important;
+  background:#ffffff;
+  color:var(--lp-ink);
+}
+textarea{border-radius:var(--lp-r-md) !important}
+
+/* ---------- 9. الأرقام والأسعار ---------- */
+/* أرقام ثمانية الرقمي تطابق أرقام خط النص، لكنه يستبدل ر.س برمز الريال ﷼،
+   فتبقى الأسعار على خط النص مهما كان الوسم عنواناً. */
+.s-product-card-price,
+.s-product-card-sale-price,
+.total-price,
+salla-cart-summary,
+.total,.price,.money{
+  font-family:var(--font-main);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 10. الوصولية ---------- */
+a:focus-visible,button:focus-visible,
+.s-button-primary:focus-visible,
+input:focus-visible,select:focus-visible{
+  outline:2px solid var(--lp-plum) !important;
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  .s-product-card-entry:hover{transform:none}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+/* ---------- 11. شريط الإعلان العلوي ---------- */
+.angel-ad,
+.angel-ad__slider{
+  background:var(--lp-ink) !important;
+  color:var(--lp-paper) !important;
+}
+.angel-ad__item,
+.angel-ad__content{color:var(--lp-paper) !important}
+/* أيقونة البوق تُخفى، الدستور يمنع الزينة في العناوين */
+.angel-ad__icon{display:none !important}
+
+/* ---------- 12. شارة التوفير ---------- */
+/* الأحمر الصارخ خارج الباليت، والوردي بنص حبر تباينه 13.24 */
+.product-save,
+.money-save,
+.product-save .bg-red-500,
+.money-save.bg-red-500{
+  background:var(--lp-pink) !important;
+  color:var(--lp-ink) !important;
+  border-color:transparent !important;
+  border-radius:100px !important;
+  font-family:'PingARLT',system-ui,sans-serif;
+  font-weight:600 !important;
+}
+.product-save .sicon-fire,
+.product-save [class*="sicon"]{color:var(--lp-ink) !important}
+.product-save > *{border:0 !important}
+
+/* السعر القديم المشطوب: برقوقي لا أحمر */
+.total-price del,
+del,
+s{color:var(--lp-plum) !important;opacity:.85}
+
+/* ---------- 13. الأحمر الدخيل ---------- */
+/* الثيم يستعمل text-red-400 وهو ‎#f87171. قِسته على الأرضية فأعطى 2.51،
+   أي فاشل مقابل 4.5 المطلوبة، وهو خارج باليت فانتوم أصلاً.
+   المحددات هنا وسم+صنف كي تتفوق على أدوات تيلويند ذات الصنف الواحد. */
+span.total-price,
+span.total-price > i,
+.total-price .sicon-sar{
+  color:var(--lp-ink) !important;      /* التباين يصير 15.44 */
+}
+div.details__title,
+div.details__title span,
+div.details__title .sicon-fire{
+  color:var(--lp-plum) !important;     /* معلومة ثانوية، 10.67 */
+}
+/* زر إغلاق شريط الإعلان يتبع لون نص الشريط لا الأحمر */
+.angel-ad .ad-close,
+a.ad-close{color:var(--lp-paper) !important}
+
+/* السعر القديم المشطوب يبقى برقوقياً، وتأتي بعد ما سبق كي لا تُدهس */
+.total-price del,
+.total-price s{color:var(--lp-plum) !important;opacity:.85}
+
+/* ---------- 14. مكعبات قسم المميزات ---------- */
+/* نفس ألوان الباليت الثلاثة، مرفوعة درجة واحدة بمزجها مع الأبيض 15%.
+   الهوية اللونية تبقى كما هي، والتباين يتحسّن، وأثقلها الأزرق
+   كان 4.90 وهو أضعف رقم في التصميم كله فصار 6.02.
+   !important ضرورية لأن نمط البلوك يأتي في الجسم بعد هذا الملف. */
+.lp2{
+  --lav:#b8adf4 !important;   /* من ‎#ab9ff2 · تباين 8.38 */
+  --blue:#6599f4 !important;  /* من ‎#4a87f2 · تباين 6.02 */
+  --org:#ff875f !important;   /* من ‎#ff7243 · تباين 7.21 */
+}
+
+/* ---------- 15. رفع مستوى بطاقات المنتجات ---------- */
+/* أعمدة الثيم repeat(4,1fr) فتُثبَّت البطاقتان يميناً ويبقى نصف الصف فارغاً.
+   auto-fit بحد أعلى للعرض يجعلها تتوسّط مهما كان عددها.
+   الحد الأقصى 280px لا أكثر، لأن auto-fit يحسب عدد الأعمدة بالأقصى لا بالأدنى،
+   فأي رقم أكبر ينزل بصفحات التصنيفات من أربعة أعمدة إلى ثلاثة. */
+.s-products-list-wrapper{
+  grid-template-columns:repeat(auto-fit,minmax(240px,280px)) !important;
+  justify-content:center;
+  gap:18px !important;
+}
+
+/* السعر هو أهم رقم في البطاقة، وكان أحمر ‎#f87171 بحجم 14px فقط.
+   تباينه على الأبيض 2.51 وفاشل. */
+/* المحددات موسّعة لأن سلة قد تبدّل وسم السعر عند تغيير العملة */
+.s-product-card-sale-price h4,
+.s-product-card-content-footer h4,
+.s-product-card-content-footer .total-price{
+  font-family:var(--lp-display) !important;
+  font-weight:900 !important;
+  font-size:23px !important;
+  line-height:1.15 !important;
+  color:var(--lp-ink) !important;
+  font-variant-numeric:tabular-nums;
+}
+/* السعر القديم كان رمادي ‎#9ca3af، تباينه 2.54 */
+.s-product-card-sale-price span,
+.s-product-card-content-footer del,
+.s-product-card-content-footer s{
+  color:var(--lp-plum) !important;
+  opacity:.72;
+  font-size:14px !important;
+}
+.s-product-card-sale-price{display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+
+/* التذييل: السعر يمين والزر يملأ ما تبقى بلا انكسار */
+.s-product-card-content-footer{
+  display:flex !important;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
+}
+.s-product-card-content-footer salla-add-product-button{flex:1;min-width:0}
+.s-product-card-content-footer .s-button-primary{width:100%;white-space:nowrap;padding-inline:14px}
+
+/* عمق خفيف يرفع البطاقة عن الأرضية شبه البيضاء */
+.s-product-card-entry{
+  box-shadow:0 1px 2px rgba(28,28,28,.04);
+}
+.s-product-card-entry:hover{
+  box-shadow:0 12px 28px rgba(60,49,91,.10);
+}
+/* لا انحناء على الصورة نفسها. البطاقة عندها overflow:hidden وحواف 24px،
+   فهي تقصّ الصورة من أعلى وحدها. انحناء الصورة كان يكشف بياض البطاقة في الزوايا. */
+.s-product-card-image,
+.s-product-card-image img,
+.s-product-card-vertical .s-product-card-image{
+  border-radius:0 !important;
+  padding:0 !important;
+}
+
+/* شارة العرض تُثبَّت في زاوية الصورة بحجم مقروء */
+.s-product-card-promotion-title{
+  font-size:12px !important;
+  padding:5px 12px !important;
+  line-height:1.4 !important;
+}
+
+/* ---------- 16. قسم اختيار الاشتراك ---------- */
+/* البطاقات صارت متوسّطة والعنوان بقي يميناً فاختلّ ميزان القسم.
+   .s-block__title في الثيم فلكس بـspace-between، فالتوسيط يصلحه. */
+.s-block__title{
+  justify-content:center !important;
+  gap:18px;
+  text-align:center;
+}
+
+/* التقييم كان رمادي ‎#9ca3af وتباينه 2.54، ونحوّله شارة مقروءة على الصورة */
+.s-product-card-rating{
+  color:var(--lp-ink) !important;
+  background:var(--lp-paper);
+  border:1px solid var(--lp-line);
+  border-radius:100px;
+  padding:4px 11px;
+  font-size:12.5px !important;
+  font-weight:600 !important;
+  width:fit-content;
+  max-width:max-content;
+  backdrop-filter:saturate(140%) blur(6px);
+}
+.s-product-card-rating svg,
+.s-product-card-rating span svg{fill:var(--lp-yellow) !important}
+
+/* إيقاع أهدأ داخل البطاقة: العنوان أوضح والوصف أخفت */
+.s-product-card-content-title a{font-size:16.5px;line-height:1.55}
+.s-product-card-content-subtitle{
+  color:var(--lp-plum) !important;
+  font-size:13px !important;
+  margin-bottom:0 !important;
+  opacity:.85;
+}
+
+/* البطاقة الأولى تُميَّز كخيار موصى به.
+   التمييز بالموضع لا بالمنتج، فإن غيّرت الترتيب انتقل التمييز معه. */
+.s-products-list-wrapper > :first-child .s-product-card-entry{
+  border-color:var(--lp-primary) !important;
+  box-shadow:0 0 0 3px rgba(98,75,231,.22), 0 10px 26px rgba(60,49,91,.10);
+}
+.s-products-list-wrapper > :first-child .s-product-card-entry:hover{
+  box-shadow:0 0 0 3px rgba(171,159,242,.38), 0 16px 34px rgba(60,49,91,.14);
+}
+
+/* ---------- 17. إيقاع المسافات بين الأقسام ---------- */
+/* كانت المسافة تتضاعف: قسم الثيم يعطي حشوة، وكل بلوك من بلوكاتنا
+   يضيف حشوته فوقها، فبلغ الفاصل 240px على الديسكتوب.
+   القياس: قسم 64 + بلوك 56 + بلوك 56 + قسم 64.
+   الحل توحيد المصدر: القسم وحده يتحكم، والبلوك بلا حشوة رأسية. */
+.s-block{padding-block:clamp(28px,3.6vw,52px) !important}
+/* سلة تلفّ كل بلوك HTML في عنصر داخلي يحمل صنف s-block هو أيضاً
+   (‎<section class="s-block">‎ ثم ‎<salla-html-content-xxxx class="s-block">‎،
+   واسم العنصر عشوائي فلا يصلح استهدافه بالاسم). فبلا هذه القاعدة
+   تُطبَّق الحشوة مرتين متداخلتين ويتضاعف الفاصل. القسم الخارجي وحده يتحكم. */
+.s-block .s-block{padding-block:0 !important}
+.lp-hero,.lp2,.lp3,.lp4,.lp5,.lp6,.lp7,.lp8{padding-block:0 !important}
+
+/* ⚠︎ الهيدر في ملاك خارج التدفق تماماً:
+   ‎<header class="store-header z-3 absolute top-0 right-0 left-0 fixed-sticky">‎
+   ولا توجد في الثيم أي قاعدة تعوّض ارتفاعه. فهو يفترض أن أول قسم صورة
+   ملء الشاشة يطفو فوقها. وهيرونا نصّي، فالخلوص من مسؤوليته وحده.
+   لهذا لا تقس المسافة العلوية كفراغ مرئي: أول ~55px منها يبتلعها الهيدر.
+
+   المسافة كانت تأتي من ثلاثة مصادر متنافسة (حشوة القسم، وحشوة الغلاف
+   الداخلي، وحشوة الهيرو)، وقيمة القسم يضبطها الثيم من ‎--padding-y-mobile‎
+   الذي يتغير من محرر سلة لكل بلوك. نصفّر كل ما فوقه ونجعله المصدر الوحيد.
+   ‎:has‎ يمسك القسم والغلاف معاً لأن كليهما s-block يحوي ‎.lp-hero‎.
+
+   الحساب: ارتفاع الهيدر ≈ ارتفاع اللوقو + 22px. مع لوقو 30px على الجوال
+   يصير 52px، و82 − 52 = 30px فراغاً مرئياً تحت الهيدر.
+   وعلى الديسكتوب 130px، وهي نفس ما كان يعطيه الثيم قبل التوحيد (132px).
+   ⚠︎ لو أُعيد تفعيل شريط الإعلان ‎.angel-ad‎ داخل الهيدر ازداد ارتفاعه
+   ~44px، فتحتاج زيادة الحدين بمقدارها. */
+section[component-id="150133401"],
+section[component-id="150133401"] .s-block{padding-top:0 !important}
+.lp-hero{padding-block:clamp(82px,10vw,130px) 0 !important}
+
+/* شارة «سنة كاملة · تفعيل فوري» في قسم مستقل عن العنوان،
+   فبدونها يفصلهما 104px. نُلغي ما بينهما لتلتصق بعنوانها. */
+.s-block:has(.lp8){padding-bottom:0 !important}
+.s-block:has(.lp8) + .s-block{padding-top:0 !important}
+
+/* ---------- 18. إخفاء عنوان الثيم المكرر ---------- */
+/* بلوك رأس الاشتراكات lp9 يحمل العنوان بنفسه، فعنوان بلوك «منتجات ثابتة»
+   يتكرر تحته. نخفي عنوان القسم التالي لبلوكنا وحده، لا كل العناوين.
+   نستهدف عنصر العنوان لا القسم، فلو كان العنوان داخل قسم المنتجات
+   نفسه بقيت البطاقات ظاهرة. */
+section[component-id="1035978234"] .s-block__title{display:none !important}
+
+/* V3: Keep section spacing stable before and after product cards render. */
+section[component-id="1035978234"]{padding-block:clamp(28px,3.6vw,52px) !important}
+
+/* ---------- 19. صفحة المنتج ---------- */
+/* أربعة ألوان دخيلة من الثيم، قِستها كلها فوجدتها تفشل في AA. */
+
+/* شارة العرض فوق صورة المنتج: خلفية ‎#f87e7e ونص أبيض، تباين 2.54 */
+p.promotion-title{
+  background:var(--lp-pink) !important;   /* حبر على وردي = 13.24 */
+  color:var(--lp-ink) !important;
+  border-radius:100px;
+  font-weight:600 !important;
+}
+
+/* السعر القديم المشطوب: رمادي ‎#9ca3af، تباين 2.46 */
+span.before-price,
+.price_is_on_sale .before-price{
+  color:var(--lp-plum) !important;        /* 10.67 */
+  opacity:.75;
+}
+
+/* «متوفر» بأخضر ‎#22c55e، تباين 2.21.
+   وأخضر الباليت نفسه لا يصلح نصاً على أبيض، فالنص حبر والنقطة خضراء. */
+.product-availablity strong,
+.product-availablity .text-green-500{color:var(--lp-ink) !important}
+.product-availablity [class*="bg-green"]{background:var(--lp-green) !important}
+
+/* حقوق التذييل: رمادي ‎#9ca3af فوق شفافية .75، تباين 2.54 */
+.copyrights{opacity:1 !important}
+.copyrights,
+.copyrights p,
+.copyrights a{color:var(--lp-plum) !important}
+
+/* ---------- 20. هرم صفحة المنتج ---------- */
+/* القياس كشف أن اسم المنتج والسعر كليهما 20px، فالعنصران الأهم
+   يتنافسان ولا هرم بينهما. */
+
+/* الاسم يقود الصفحة */
+.main-content h1{
+  font-size:clamp(23px,2.6vw,32px) !important;
+  line-height:1.32;
+  letter-spacing:-.02em;
+}
+
+/* السعر هو العنصر الحاسم في قرار الشراء، فيأخذ حجماً يليق به.
+   محصور في المحتوى الرئيسي كي لا ينتفخ في الشريط السفلي الثابت. */
+.main-content .price_is_on_sale{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.main-content .price_is_on_sale .total-price,
+.main-content .total-price{
+  font-family:var(--lp-display) !important;
+  font-weight:900 !important;
+  font-size:clamp(30px,3.4vw,38px) !important;
+  line-height:1.1 !important;
+  letter-spacing:-.02em;
+}
+.main-content .before-price{font-size:17px !important}
+
+/* الشريط السفلي الثابت يقع داخل .main-content أيضاً، فيلتقط قاعدة التكبير.
+   نعيده لحجمه لأن ارتفاعه 84px فقط ولا يحتمل سعراً بـ38px. */
+/* الشريط فيه عنصرا سعر، واحد للديسكتوب وآخر للجوال، وليس كلاهما داخل
+   price_is_on_sale. فنستهدف أي سعر داخل الشريط، بثلاثة أصناف تساوي
+   خصوصية قاعدة التكبير، والأسبقية لنا لأننا بعدها في الملف. */
+.main-content .sticky-product-bar .total-price{
+  font-family:var(--font-main) !important;
+  font-weight:700 !important;
+  font-size:20px !important;
+  letter-spacing:normal;
+}
+.main-content .sticky-product-bar .before-price{font-size:14px !important}
+
+/* عدد مرات الشراء: كان يشغل صفاً كاملاً، الرقم في طرف والعنوان في الطرف الآخر */
+.is-sold .details__container{justify-content:flex-start !important;gap:10px}
+.is-sold .details__title{gap:7px}
+.is-sold .sold-count{
+  font-weight:600 !important;
+  font-variant-numeric:tabular-nums;
+  color:var(--lp-ink);
+}
+
+/* ---------- 21. إخفاء شارات المنتج ---------- */
+/* ثلاث شارات نصّها تجريبي «رؤلارؤلا» وما شابه، والمالك لا يريدها.
+   ملاحظة: الإخفاء بصري فقط، والنص يبقى في مصدر الصفحة. */
+.p-block--features{display:none !important}
+
+/* ---------- 22. وصف منتجَي بلس ---------- */
+/* الوصف يحمل أنماطاً سطرية تكفي وحدها، لأن سلة قد تُسقط class.
+   وما هنا تحسينات لا يستطيعها السطري: مؤشر الطي، الحوم، ومقاسات الجوال. */
+
+/* المثلث الافتراضي يظهر في يمين السطر بالعربية ويزاحم النص،
+   فنستبدله بسهم مرسوم في الطرف المقابل يدور عند الفتح. */
+.lpd-s{
+  display:flex !important;
+  align-items:center;
+  justify-content:flex-start;   /* لا space-between: الشعار في §23 عنصر ثالث فكان يتفرّق الثلاثة */
+  gap:10px;
+  list-style:none;
+  transition:color .18s ease;
+}
+.lpd-s::-webkit-details-marker{display:none}
+/* الحدود فيزيائية لا منطقية: المنطقية تنعكس مع RTL فينقلب اتجاه السهم.
+   المطوي يشير يساراً (اتجاه القراءة العربية)، والمفتوح يشير أسفل. */
+.lpd-s::after{
+  content:"";
+  flex:none;
+  width:9px;height:9px;
+  border:2px solid var(--lp-plum,#3c315b);
+  border-top:0;
+  border-right:0;
+  margin-inline-start:auto;     /* يدفع السهم إلى الطرف بعد إلغاء space-between */
+  transform:rotate(45deg) translateX(2px);
+  transition:transform .22s cubic-bezier(.16,1,.3,1);
+}
+.lpd-d[open] .lpd-s::after{transform:rotate(315deg) translateY(-3px)}
+.lpd-d{transition:border-color .18s ease}
+.lpd-d[open],.lpd-d:hover{border-color:var(--lp-line-2) !important}
+
+/* هوامش عناصر قوائم الأكورديون في CSS لا سطرياً، توفيراً لحد الـ20 ألف حرف
+   الذي تفرضه سلة على الوصف. لو سقط الclass بقيت القائمة مقروءة بلا تباعد. */
+.lpd-b li{margin:0 0 6px;list-style:disc}
+.lpd-b li:last-child{margin-bottom:0}
+
+/* أول بند في القائمة لا يحتاج فاصلاً علوياً، فالعنوان فوقه */
+.lpd-inc .lpd-i:first-child{border-top:0 !important;padding-top:0 !important}
+
+@media (max-width:600px){
+  .lpd-h{font-size:19px !important}
+  .lpd-lede{font-size:15px !important}
+  .lpd-d{padding-inline:14px !important}
+  /* الشريط 15:1، فيصغر كثيراً على شاشة ضيقة؛ نقتطع منه بدل تصغيره.
+     ⚠︎ والاتجاه هنا ltr عمداً وليس سهواً: الصورة 660px داخل حاوية ~388px،
+     وفي RTL تلتصق حافتها اليمنى بيمين الحاوية فيُقصّ طرفها الأيسر —
+     أي تختفي انستقرام وتيك توك وواتساب ويوتيوب ولا يبقى إلا ريديت فما بعدها،
+     فيفتتح الوصف بأضعف الأيقونات. قِستُ الإزاحة: ‎-272px‎.
+     مع ltr تلتصق الحافة اليسرى فتظهر الأشهر أولاً، والتعليق يستعيد rtl لنفسه. */
+  .lpd-apps{
+    overflow:hidden;
+    border-radius:12px;
+    direction:ltr;
+  }
+  .lpd-apps-img{
+    max-width:none !important;
+    width:auto !important;
+    height:44px !important;
+    border-radius:0 !important;
+  }
+  .lpd-apps-cap{margin-top:8px;direction:rtl}
+
+  /* شبكة الثقة تنهار إلى عمود واحد تحت 432px (minmax الأدنى 200px)،
+     فتصير ثلاث خلايا بعرض 386 وارتفاع 79.5 ونصّها في الزاوية وحولها فراغ.
+     قِستُ ذلك. نجعل كل خلية سطراً واحداً: العنوان يميناً وشرحه يساراً،
+     فينزل ارتفاع الكتلة الثلاثية من ~240px إلى ~120px ويُستعمل العرض كله. */
+  .lpd-trust{grid-template-columns:1fr !important}
+  .lpd-t{display:flex !important;align-items:baseline;justify-content:space-between;
+    gap:14px;padding:11px 14px !important}
+  .lpd-t b{display:inline !important;margin-bottom:0 !important;white-space:nowrap}
+  .lpd-t > span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  .lpd-s::after,.lpd-d{transition:none}
+}
+
+/* ــــ تبريد محايدات الوصف ــــ
+   القسم 25 يجرّ بلوكات الصفحة الرئيسية إلى :root عبر متغيراتها المحلية،
+   لكن وصف المنتج لا متغيرات فيه: ألوانه مكتوبة سطرياً قيماً صريحة
+   (‎#1c1c1c‎ و‎rgba(28,28,28,.10)‎) لأنه يجب أن يبقى مقروءاً لو أسقطت سلة
+   الـclass. وتعديلها في مكانها يوجب إعادة كتابة وصفين طولهما ~19 ألف حرف
+   لكل تغيير لون، فنتجاوزها من هنا. الأنماط السطرية تتقدم على الملف فلزم !important.
+
+   ملاحظة: ‎--lp-plum‎ لم يتغيّر أصلاً فلا حاجة لتجاوز ‎#3c315b‎. */
+.lpd-h,.lpd-t b,.lpd-i b,.lpd-s,.lpd-b b,.lpd-save strong{color:var(--lp-ink) !important}
+.lpd-trust{background:var(--lp-line) !important;border-color:var(--lp-line) !important}
+.lpd-d,.lpd-i,.lpd-inc{border-color:var(--lp-line) !important}
+
+/* ---------- 23. شعارات التطبيقات في أكورديون الوصف ---------- */
+/* الشعارات في CSS لا في الوصف: الوصف قارب حدّ الـ20 ألف حرف الذي تفرضه سلة،
+   وإضافة وسم لكل صف كانت ستتجاوزه. والربط بترتيب الصفوف عبر nth-of-type،
+   لأن الأكورديونين (التطبيقات ثم «كل ما تحتاج معرفته») أشقّاء في الأب نفسه:
+   الصفوف 1..10 تطبيقات، وما بعدها معلومات فلا شعار لها.
+   ⚠︎ لو أعدت ترتيب صفوف التطبيقات أو أضفت صفاً في وسطها، أعد ترقيم القواعد أدناه.
+
+   المصدر شريطا أيقونات على CDN سلة تستعملهما الواجهة أصلاً، فلا طلب إضافي
+   ولا ارتباط بمضيف طرف ثالث. قِست الشريطين: 12 أيقونة، عرض 144، خطوة 180،
+   الإجمالي 2160×144. وساوند كلاود ليست فيهما فهي مضمّنة أدناه. */
+
+.lpd-d:nth-of-type(-n+10) .lpd-s::before{
+  content:"";
+  flex:none;
+  width:26px;
+  height:26px;
+  border-radius:29%;            /* لتدوير أيقونة ساوند كلاود المربّعة؛ البقية زواياها شفافة أصلاً */
+  background-repeat:no-repeat;
+  background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);
+  background-size:390px 26px;   /* 2160×144 مصغّراً بنسبة 26/144 */
+}
+.lpd-d:nth-of-type(1) .lpd-s::before{background-position:0 0} /* انستقرام */
+.lpd-d:nth-of-type(2) .lpd-s::before{background-position:-65px 0} /* واتساب */
+.lpd-d:nth-of-type(3) .lpd-s::before{background-position:-32.5px 0} /* تيك توك */
+.lpd-d:nth-of-type(4) .lpd-s::before{background-position:-97.5px 0} /* يوتيوب */
+.lpd-d:nth-of-type(5) .lpd-s::before{background-position:-130px 0} /* تويتر X */
+.lpd-d:nth-of-type(6) .lpd-s::before{background-position:-195px 0} /* التصميم — بيكس آرت */
+.lpd-d:nth-of-type(7) .lpd-s::before{background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);background-position:-260px 0} /* مدفوعة — بروكريت */
+.lpd-d:nth-of-type(8) .lpd-s::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAG7UlEQVR42u2azWtTTxfHvzNzk5qmtY1tUttAowSEIijiQtwoFUuRqoi4UQSxf4baLqzduHPhykXFii5d2IUKiuhGDEjjS6GIiKZgbKv1JVWTmzvnWTycITe/vuVp0l8fmYHLcO4MvXM+PXPOmTMRAAi2LdqkRWABWUAWkAVkAVlAFpAFZJsFZAFZQBaQBWQBWUAWkG0WkAVUreas9wUKIXwy0dqW0MV6K9oLISDlfw3b87wFx5VSICJorWsObF0BEkL8Q+HGxkaEw2EAwPz8PH7+/OkbV0otCPKv22KlcPr6+nD06FHs3r0b8Xgc4XAYQgjkcjlkMhmkUimMjY3hwYMH8DwPUkoQUc2sif6tRwhBSikSQpAQghKJBD19+pRW2sbHx+nUqVPm70kpa7HOfw8QP4FAgADQlStXiIgon8+T67rkeR5prX2P53lmjNudO3coFosRAFJK/f8AYgtZ6D0A6ujooEOHDpn//PXr16lYLJLruiuyIIZFRDQ5OUnJZLLqllTTPIiIfA6UI5RSCgBw7Ngx3L17F8FgEACgtTZjK0ripITjOHBdF9u2bcP9+/fR1tYGIjKRcF0lirxgzl06OjrQ19fnc8JaazO/oaEBAEyUKs95VtoCgQBc10UymcTo6Oiq/lZNAWmtUSwWjRWcOHECY2NjqK+vBxGht7cXt27dMtEmEolAKYWNGzeuWimG1NPTg/7+fnieV5E11hQQm/POnTsxMDDgA6C1RiQSAQDs378fJ0+eNHJzczMAGECrbZxADg4OIhwOQ2sNIcSqwFcV0OHDh3Hx4kWjcGtrK6SUaGpqMkA8z0Nra6sPEPer3RZSSmit0dnZiSNHjhifxz7JcZyKfZOsNJkrVaL0WAAALS0t8DwPsVgMALBp0yZjSQAQjUahlDKAGhsbq2pBHBiICMePH/dZEG//SgOBU+nHF1oMQ4rFYlBKIRqNYnJy8h8WwqBaWlp8gKplQbzNhBA4ePAg7t27h87OTgDA1NQUnjx5gtu3b+Pdu3fmW8tl33I5k1VK+Zzuw4cPjdzc3IwdO3aYUM6Kc89bi/tyIBy9+H01T/+RSAS9vb3o6upCV1cXenp6MDQ0hPHxcVy4cAFEtCL/JJeLSnzWAYDu7m4cOHAA8XgcANDf349nz56hrq7OpzhvLQ7j5eGcgW3YsMH3vhY5mNba6FEsFtHQ0IChoSGMjo4a618KklzK6e7btw/Dw8NwXdfkNVprbN26FQCwfft2hEIhJBIJHwj2KQyA37McCoUAwCSI9fX1NTn8KqUgpTQ7wXEcEBEKhQJOnz6NgYEBnwFUDOjMmTM4d+4cNm/eDABob2+HlNJY0JYtW0BEBhgrXg6AZcdxfO8DgQAAGAtcq6pBIBCA53k4f/48ksnkkpDkYlsLABKJBDzPw65du3xOlqNQNBqFEMIAY4UZAAPh97wI9mHc87y1Lq0Eg0GcPXvWt7ZlAXFIlFKivb0dSikkk0mfJZT7FnbKvJdZcf7oYh+v1nFgNZC6u7sXrV4u6aTr6uoMEHa+rHi5pfC8pdKB0p4Xw5Zay4rgcjldPB5HMBg0UW3FgErrvaxAubzY1iwUCgCAYrEIAMbJl8vc8/z1cjGwJCCGUCgUkMvlAAAzMzM+RX79+uWT8/m8r//z549P/v37t28+yzw+Pz+/5lA4yZ2amkI+n1+wHr5kFCMifP78GUSEDx8+AIApmH///t0HqlxmsAyKZQbx48cPH6jyQvxaARJC4NGjRz73UVGY//jxI4QQePv2LQBgbm4OADA7O+uTv3z54gPB7xkEA+Rxlnmc5681nHw+j5GREZ97qCiTfvPmDbLZLDKZDABgenra1zMolr9+/errFwNaPs5beC0uBYkIrutCKYVLly7h/fv3UEpVBoid6bVr17B3716z8E+fPoGIkM1mF5Snp6ehtTbAeIuWAtVa+8CWzi8NDtV++DQvhEAwGMTNmzcxPDy87L3akhlaLpdDLpdDIBAwigghjEIzMzMQQhgLmJ2dhZTSyNls1jd/bm4OUkofoNL5nNFWq5680I1tPp/H5cuXMTg4aOpH/3O5g3MFtqgbN24glUoZZ/zq1Ss8f/4c3759AwC8fPkS6XTa+KTXr19jYmLCyOl0Gi9evDCA0uk0UqkUZmdnIYTA1atXsWfPHrS1tVU1kXRdF5lMBo8fP8bIyAgmJiZM1FpuW6/q6lkIYW4VSs85HM6llAiFQr4w7jiOAV56dcwLdhwHTU1NVfNHQgi4rmsCQqXX1RUBYjOtVea7EpNfTXMcx5Q/1uzHC+UJVjXkWkWvv+LnL7C/MLOALCALyDYLyAKygCwgC8gCsoAsIAvIIrCALCALyAKygCygv7X9B5w+858jRPavAAAAAElFTkSuQmCC);background-size:26px 26px;background-position:0 0} /* أفلام وموسيقى — ساوند كلاود */
+.lpd-d:nth-of-type(9) .lpd-s::before{background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);background-position:-65px 0} /* ألعاب — براول ستارز */
+.lpd-d:nth-of-type(10) .lpd-s::before{background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);background-position:-325px 0} /* إنتاجية — دولينجو */
+
+/* على الجوال يتغيّر المقياس فتتغيّر كل المواضع تبعاً له */
+@media (max-width:600px){
+  .lpd-d:nth-of-type(-n+10) .lpd-s::before{width:24px;height:24px;background-size:360px 24px}
+  .lpd-d:nth-of-type(2) .lpd-s::before{background-position:-60px 0}
+  .lpd-d:nth-of-type(3) .lpd-s::before{background-position:-30px 0}
+  .lpd-d:nth-of-type(4) .lpd-s::before{background-position:-90px 0}
+  .lpd-d:nth-of-type(5) .lpd-s::before{background-position:-120px 0}
+  .lpd-d:nth-of-type(6) .lpd-s::before{background-position:-180px 0}
+  .lpd-d:nth-of-type(7) .lpd-s::before{background-position:-240px 0}
+  .lpd-d:nth-of-type(8) .lpd-s::before{background-size:24px 24px}
+  .lpd-d:nth-of-type(9) .lpd-s::before{background-position:-60px 0}
+  .lpd-d:nth-of-type(10) .lpd-s::before{background-position:-300px 0}
+}
+
+/* ---------- 24. تعميم اللون الأساسي على البلوكات المكتوبة يدوياً ---------- */
+/* كل بلوك HTML يحمل ألوانه في نمطه الخاص داخل الجسم، فيأتي بعد هذا الملف
+   ويغلبه. لذلك !important هنا ضرورية لا زينة — نفس سبب §14.
+   وأصلحناها من هنا لا بإعادة كتابة البلوكات، لأن بلوك «ابدأ اليوم»
+   يحمل صورة base64 بثمانية كيلوبايت لا داعي لنسخها يدوياً.
+
+   القاعدة الحاكمة: الأساسي #624be7 نصه أبيض دائماً (5.71)،
+   والحبر عليه 2.99 ولا يمر. فكل خلفية تتحول للأساسي يتحول نصها معها. */
+
+/* زر «ابدأ اليوم مع لاست بلس» */
+.lp6-1{background:var(--lp-primary) !important;color:#fff !important}
+.lp6-1:hover{color:#fff !important}
+/* حلقة السهم كانت داكنة على زر فاتح؛ صارت فاتحة على زر داكن */
+.lp6-1 .lp6-arw{background:rgba(255,255,255,.22) !important}
+
+/* نقاط قائمة «وش يشمل الاشتراك» في بلوك تفاصيل الاشتراك:
+   الدائرة تصير أساسياً والنقطة داخلها بيضاء، وكانت لافندر بنقطة سوداء */
+.lp7-it i{background:var(--lp-primary) !important}
+.lp7-it i::before{background:#fff !important}
+
+/* علامات الصح في وصف منتجَي بلس.
+   الأنماط سطرية داخل الوصف، وتغييرها هناك يوجب إعادة كتابة وصفين كاملين،
+   فنتجاوزها من هنا. العلامة مرسومة بالحدود لا بمحرف، فيكفي قلب لونها. */
+.lpd-ck{background:var(--lp-primary) !important}
+.lpd-ck > span{border-color:#fff !important}
+
+/* ---------- 25. تبريد محايدات البلوكات المكتوبة يدوياً ---------- */
+/* كل بلوك في الصفحة الرئيسية يحمل نسخته الخاصة من الباليتة في متغيرات
+   محلية على جذره (‎--i‎ للحبر و‎--pap‎ للورقي و‎--ln‎ للحدود)، وقد كُتبت
+   حين كانت المحايدات دافئة. ولأن ‎<style>‎ البلوك داخل ‎<body>‎ فهو يتقدم
+   على هذا الملف، والتجاوز يحتاج ‎!important‎ — وهي مسموحة على المتغيرات
+   المخصصة تماماً كأي خاصية.
+   القيم تُسحب من ‎:root‎ فيبقى ملف واحد هو نقطة التحكم، ولا نعيد كتابة
+   ثمانية بلوكات في كل مرة يتغير فيها لون. */
+.lp2,.lp3,.lp4,.lp5,.lp6,.lp7,.lp8,.lp9{
+  --i:var(--lp-ink) !important;
+  --pap:var(--lp-paper) !important;
+  --plum:var(--lp-plum) !important;
+  --g2:var(--lp-g2) !important;
+  --ln:var(--lp-line) !important;
+  --ln2:var(--lp-line-2) !important;
+}
+
+/* ما كُتب أسوداً مباشرةً لا عبر متغير، في بلوك «ابدأ اليوم» والشارات.
+   ‎.lp6-1 .lp6-arw‎ في القسم 24 أخص من ‎.lp6-arw‎ هنا، فسهم الزر الأساسي
+   يبقى أبيض ولا تبتلعه هذه القاعدة. */
+.lp6-2{border-color:var(--lp-line-2) !important}
+.lp6-arw{background:rgba(60,49,91,.12) !important}
+.lp6-2 .lp6-arw{background:rgba(60,49,91,.10) !important}
+.lp8-chip,.lp9-chip{box-shadow:0 1px 2px rgba(60,49,91,.05) !important}
+
+/* ---------- 26. اللوقو في الهيدر ---------- */
+/* الثيم يعطيه ‎height:2.5rem‎ أي 40px، ومع نسبة الصورة 4.248 يصير عرض
+   الصندوق 170px = 45% من عرض شاشة 375px. والأسوأ أن ملف اللوقو يحوي
+   فراغاً شفافاً 23.2% أفقياً و18.3% رأسياً (قِستُ صندوق البكسل غير الشفاف:
+   1106×277 داخل 1440×339)، فالحبر الفعلي 130×32.7 فقط ويعوم في صندوقه.
+   هذا سبب إحساس «كبير ومطوط».
+   30px تخفض الصندوق إلى 127px = 34% بدل 45%.
+   ⚠︎ ارتفاع اللوقو يحدد ارتفاع الهيدر (≈ اللوقو + 22px)، والهيدر يغطي
+   أعلى الهيرو، فأي تغيير هنا يوجب تعديل حشوة ‎.lp-hero‎ في القسم 17.
+   ⚠︎ بعد رفع النسخة المقصوصة (logo-lastplus-cropped.png) بدّل 30px إلى 26px
+   و34px إلى 30px: نسبتها 3.993 وحبرها يملأ الصندوق، فتحتاج ارتفاعاً أقل. */
+.logo-light,.dark-logo{height:clamp(30px,2.7vw,34px) !important;width:auto !important}
+
+/* ---------- 27. زر «أرسلها كهدية» ---------- */
+/* بنية سلة: ‎<salla-gifting>‎ ← ‎<salla-list-tile class="s-gifting-widget">‎
+   ← ‎<salla-button fill="outline">‎ ← ‎<button class="s-gifting-widget-action …">‎
+   والنص في ‎span.s-button-text › slot-fb › div.s-gifting-widget-action-content › span‎.
+
+   ⚠︎ الزر كان ‎fill="outline"‎ فيرث من القسم 4 نصاً حبرياً على خلفية فاتحة.
+   وطلبُ نصٍّ أبيض يوجب خلفية داكنة: الأبيض على اللافندر ‎#ab9ff2‎ تباينه 2.34
+   ولا يمر، وعلى الأساسي ‎#624be7‎ تباينه 5.71 ويمر. فملأناه بالأساسي.
+   ونصّه 14px أي أن الحدّ المطلوب 4.5 لا 3.0.
+
+   واللون على الابن أيضاً لا على الزر وحده: الـ‎span‎ داخل ‎slot-fb‎ قد يأخذ
+   لونه من قواعد الثيم فلا يكفي توريثه من الزر.
+   والمحدد ‎button.s-gifting-widget-action‎ أخصّ من ‎.s-button-outline‎ في القسم 4،
+   فيغلبه بلا حاجة لرفع الأولوية أكثر. */
+button.s-gifting-widget-action{
+  background:var(--lp-primary) !important;
+  border-color:transparent !important;
+  color:#fff !important;
+}
+button.s-gifting-widget-action .s-button-text,
+button.s-gifting-widget-action .s-gifting-widget-action-content,
+button.s-gifting-widget-action .s-gifting-widget-action-content span,
+button.s-gifting-widget-action span{
+  color:#fff !important;
+}
+button.s-gifting-widget-action svg,
+button.s-gifting-widget-action i{
+  color:#fff !important;
+  fill:currentColor;
+}
+button.s-gifting-widget-action:hover{
+  background:var(--lp-primary-d) !important;   /* مع الأبيض 7.33 */
+  color:#fff !important;
+}
+/* ---------- 14. بلوك «عروض المنتج» في صفحة المنتج (2026-09-21) ----------
+   مكوّن salla-offer الافتراضي: خلفية وردية، عنوان مقصوص بنقاط، نص آلي، وأسهم سلايدر معطّلة.
+   هنا: لا خلفية، بطاقة بيضاء بحد الهوية، أيقونة سناب للعرض الخاص بسناب بلس،
+   نص بديل يشرح الهدية، ورابط المنتجات كحبّة صغيرة. */
+salla-offer .s-offer-wrapper{background:transparent!important;padding:0!important;margin:28px 0 0!important;border-radius:0}
+salla-offer .s-slider-block__title{margin:0 0 12px!important;align-items:flex-end}
+salla-offer .s-slider-block__title h2{font-size:20px!important;font-weight:700!important;color:var(--lp-ink,#191820)!important;margin:0 0 2px!important;letter-spacing:-.01em}
+salla-offer .s-slider-block__title p{font-size:14px!important;color:var(--lp-plum,#3c315b)!important;margin:0!important}
+salla-offer .s-slider-block__title-left{display:none!important}
+salla-offer .s-slider-block__title::before{display:none!important}
+salla-offer .s-offer-wrapper .swiper{margin:0!important;width:100%!important;padding:0!important}
+salla-offer .s-offer-wrapper .swiper .swiper-wrapper .swiper-slide.s-offer-slide-one-fourth{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+salla-offer .s-offer-wrapper .swiper .swiper-wrapper .swiper-slide .s-offer-card{margin:0!important;width:100%!important;max-width:none!important;min-height:0!important}
+salla-offer .s-offer-card{background:#fff!important;border:1px solid rgba(25,24,32,.12)!important;border-radius:18px!important;padding:16px 18px!important;gap:14px!important;align-items:flex-start!important;box-shadow:0 10px 26px rgba(60,49,91,.06)!important}
+salla-offer .s-offer-card-icon{flex:none;width:52px!important;height:52px!important;border-radius:16px!important;background:var(--lp-yellow,#ffd13f)!important;color:var(--lp-ink,#191820)!important;font-size:24px!important;display:flex;align-items:center;justify-content:center}
+salla-offer .s-offer-card-content{min-width:0;flex:1}
+salla-offer .s-offer-card-title{font-size:16px!important;font-weight:700!important;color:var(--lp-ink,#191820)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.45!important;margin:2px 0 6px!important}
+salla-offer .s-offer-card-description{font-size:14px!important;color:var(--lp-plum,#3c315b)!important;line-height:1.75!important}
+salla-offer .s-offer-card-details{margin-top:12px!important}
+salla-offer .s-offer-products-link{display:inline-flex!important;align-items:center;gap:6px;cursor:pointer}
+salla-offer .s-offer-products-link-text{font-size:13px!important;font-weight:600!important;color:var(--lp-primary,#624be7)!important;text-decoration:none!important;border:1px solid var(--lp-lav,#ab9ff2);border-radius:999px;padding:6px 13px;transition:background .15s,border-color .15s}
+salla-offer .s-offer-products-link:hover .s-offer-products-link-text{background:var(--lp-primary-l,#efedfd);border-color:var(--lp-primary,#624be7)}
+/* عرض سناب بلس تحديداً: أيقونة سناب بدل الهدية، ونص يشرح الهدية بدل النص الآلي */
+salla-offer .s-offer-card:has(.s-offer-card-title[title*="سناب بلس"]) .s-offer-card-icon{background:var(--lp-yellow,#ffd13f) url("https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@main/icons/snapchat.png") center/cover no-repeat!important}
+salla-offer .s-offer-card:has(.s-offer-card-title[title*="سناب بلس"]) .s-offer-card-icon i{display:none}
+salla-offer .s-offer-card:has(.s-offer-card-title[title*="سناب بلس"]) .s-offer-card-description{font-size:0!important;line-height:0!important}
+salla-offer .s-offer-card:has(.s-offer-card-title[title*="سناب بلس"]) .s-offer-card-description::before{content:"مع كل اشتراك آيفون يوصلك كود سناب بلس لأسبوع كامل، قيمته 24 ريالاً، مع كود الاشتراك تلقائياً وبدون أي خطوة إضافية.";font-size:14px;line-height:1.75;display:block}
+@media (max-width:640px){
+  salla-offer .s-offer-card{padding:14px!important;gap:12px!important}
+  salla-offer .s-offer-card-icon{width:46px!important;height:46px!important;border-radius:14px!important}
+}
+
+/* ---------- 15. صفحة تصنيف سناب بلس كصفحة هبوط (2026-09-21) ----------
+   البلوك نفسه (محتوى HTML مقيّد بالتصنيف 884929712) يحمل تنسيقه، لكن عنصر سلة الوسيط
+   salla-html-content-* بصنف .s-block-html-content يمنع order من الوصول إلى .app-inner، فنلغيه هنا. */
+.app-inner .s-block-html-content:has(.lps){display:contents}
+
+/* ---------- 26. وصف منتجَي بلس بأسلوب صفحة الهبوط (lpd2، 2026-09-23) ----------
+   الوصف نفسه HTML خفيف بأصناف lpd2-* (المولّد: قوالب-الوصف/build-desc-v5.py) وكل التنسيق هنا،
+   لأن منقّي الوصف يسقط أي style فيه url() ولأن حد الوصف 20 ألف حرف. الأيقونات من شريطي سلة
+   (2160×144، 12 أيقونة بخطوة 180) عبر الصنف n0..n11: الموضع = n × 1.25 × المقاس (44px ← 55px لكل خطوة). */
+.lpd2{--lp2-y:#ffd13f;--lp2-ys:#fff7d1;container-type:inline-size;direction:rtl;text-align:right;color:var(--lp-ink);line-height:1.65;font-size:15px}
+.lpd2 *{box-sizing:border-box}
+.lpd2 p,.lpd2 ul,.lpd2 ol,.lpd2 h2{margin:0 !important;padding:0}
+.lpd2 ul,.lpd2 ol,.lpd2 li{list-style:none !important}
+.lpd2 li::marker{content:none}
+.lpd2 b{font-weight:700 !important;color:var(--lp-ink)}
+.lpd2 small{font-weight:400 !important}
+.lpd2-h,.lpd2-h1{font-family:var(--lp-display) !important;font-weight:800 !important;color:var(--lp-ink) !important;letter-spacing:-.01em;line-height:1.22}
+.lpd2-h1{font-size:clamp(23px,5vw,32px) !important;margin:16px 0 10px !important;max-width:18ch}
+.lpd2-h1 b{color:var(--lp-primary) !important;font-weight:800 !important}
+.lpd2-h{font-size:clamp(21px,4vw,26px) !important;margin:46px 0 10px !important;padding-right:20px !important;position:relative}
+.lpd2-h::before{content:"";position:absolute;right:0;top:.22em;width:5px;height:.8em;border-radius:5px;background:var(--lp-yellow,#ffd13f)}
+.lpd2-sub,.lpd2-lede{color:var(--lp-plum);font-size:15px;line-height:1.75;margin-top:4px !important}
+.lpd2-lede{font-size:16px;max-width:62ch}
+.lpd2-note{color:var(--lp-plum);font-size:13px;margin-top:14px !important}
+/* الهيرو: لوح لافندر خفيف يفصل الافتتاحية عن بقية الوصف */
+.lpd2-hero{background:linear-gradient(180deg,var(--lp-primary-l) 0%,#fff 100%);border:1px solid var(--lp-line);border-radius:20px;padding:18px 16px 16px}
+.lpd2-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lpd2-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--lp-line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600 !important;color:var(--lp-plum)}
+.lpd2-mini{width:92px;height:18px;object-fit:cover;object-position:0 0;border-radius:4px}
+.lpd2-strip{margin:20px 0 16px;overflow:hidden;border-radius:12px;direction:ltr}
+.lpd2-strip img{display:block;width:100%;max-width:720px;height:auto}
+.lpd2-save{font-size:14.5px;color:var(--lp-plum);margin-top:6px !important}
+.lpd2-gift{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--lp2-ys);border:1px solid rgba(255,209,63,.75);border-radius:16px;padding:10px 14px}
+.lpd2-gift img{width:38px;height:38px;border-radius:12px;flex:none}
+.lpd2-gift span{display:block;font-size:13px;color:var(--lp-plum);line-height:1.5}
+.lpd2-gift b{display:block;font-size:14.5px;margin-bottom:1px}
+.lpd2-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--lp-line);border:1px solid var(--lp-line);border-radius:16px;overflow:hidden;margin-top:18px}
+.lpd2-trust div{background:#fff;padding:12px 13px}
+.lpd2-trust b{display:block;font-size:14.5px;margin-bottom:2px}
+.lpd2-trust span{font-size:12.5px;color:var(--lp-plum);line-height:1.5;display:block}
+/* الأرقام */
+.lpd2-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.lpd2-nums div{background:#fff;border:1px solid var(--lp-line);border-radius:14px;padding:12px 13px}
+.lpd2-nums b{display:block;font-family:var(--lp-display) !important;font-weight:800 !important;font-size:24px;line-height:1.15;color:var(--lp-primary) !important;font-variant-numeric:tabular-nums}
+.lpd2-nums span{font-size:12.5px;color:var(--lp-plum);line-height:1.4;display:block;margin-top:2px}
+/* التطبيقات */
+.lpd2-apps{display:grid;gap:10px;margin-top:18px}
+.lpd2-app{background:#fff;border:1px solid var(--lp-line);border-radius:16px;padding:0 14px;transition:border-color .15s}
+.lpd2-app:hover{border-color:var(--lp-lav)}
+.lpd2-app[open]{border-color:var(--lp-lav);grid-column:1/-1}
+.lpd2-app summary,.lpd2-q summary{display:flex !important;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:12px 0;font-weight:700 !important;color:var(--lp-ink)}
+.lpd2-app summary::-webkit-details-marker,.lpd2-q summary::-webkit-details-marker{display:none}
+.lpd2-app summary::after,.lpd2-q summary::after{content:"";flex:none;width:9px;height:9px;border:2px solid var(--lp-plum);border-top:0;border-right:0;margin-inline-start:auto;transform:rotate(45deg) translateX(2px);transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.lpd2-app[open]>summary::after,.lpd2-q[open]>summary::after{transform:rotate(315deg) translateY(-3px)}
+.lpd2-ic{flex:none;width:44px;height:44px;border-radius:12px;background-color:var(--lp-primary-l);background-repeat:no-repeat;background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);background-size:660px 44px}
+.lpd2-ic.n0{background-position:0px 0}
+.lpd2-ic.n1{background-position:-55px 0}
+.lpd2-ic.n2{background-position:-110px 0}
+.lpd2-ic.n3{background-position:-165px 0}
+.lpd2-ic.n4{background-position:-220px 0}
+.lpd2-ic.n5{background-position:-275px 0}
+.lpd2-ic.n6{background-position:-330px 0}
+.lpd2-ic.n7{background-position:-385px 0}
+.lpd2-ic.n8{background-position:-440px 0}
+.lpd2-ic.n9{background-position:-495px 0}
+.lpd2-ic.n10{background-position:-550px 0}
+.lpd2-ic.n11{background-position:-605px 0}
+.lpd2-ic.s2{background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png)}
+.lpd2-ic.img{background-image:none;overflow:hidden}
+.lpd2-ic.img img{display:block;width:100%;height:100%;object-fit:cover}
+.lpd2-an{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.lpd2-an b{font-size:15px}
+.lpd2-an small{font-size:12px;color:var(--lp-plum)}
+.lpd2-badge{font-style:normal;flex:none;background:var(--lp2-y);color:var(--lp-ink);font-size:11.5px;font-weight:700 !important;border-radius:999px;padding:3px 9px;line-height:1.4}
+.lpd2-app ul{padding:2px 0 12px !important;display:grid;gap:6px}
+.lpd2-app li{position:relative;padding-inline-start:18px;font-size:14px;color:var(--lp-plum);line-height:1.6}
+.lpd2-app li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--lp-lav)}
+.lpd2-foot{font-size:13px;color:var(--lp-plum);border-top:1px solid var(--lp-line);padding:10px 0 12px !important}
+/* وش يشمل */
+.lpd2-inc{margin-top:14px !important;border-bottom:1px solid var(--lp-line)}
+.lpd2-inc li{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--lp-line)}
+.lpd2-inc li:first-child{border-top:0}
+.lpd2-inc i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lp-lav);position:relative;margin-top:2px}
+.lpd2-inc i::after{content:"";position:absolute;left:7px;top:6px;width:8px;height:5px;border:2px solid var(--lp-ink);border-top:0;border-right:0;transform:rotate(-45deg)}
+.lpd2-inc li>span{display:block;font-size:14px;color:var(--lp-plum);line-height:1.7}
+.lpd2-inc b{display:block;font-size:15px;margin-bottom:1px}
+/* الخطوات */
+.lpd2-steps{counter-reset:s;display:grid;gap:10px;margin-top:18px !important}
+.lpd2-steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--lp-line);border-radius:16px;padding:14px 60px 14px 14px}
+.lpd2-steps li::before{content:counter(s);position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:10px;background:var(--lp2-y);color:var(--lp-ink);display:flex;align-items:center;justify-content:center;font-weight:800 !important;font-size:15px}
+.lpd2-steps b{display:block;font-size:15px;margin-bottom:3px}
+.lpd2-steps li>span{display:block;font-size:13.5px;color:var(--lp-plum);line-height:1.65}
+.lpd2-pay{display:flex !important;flex-wrap:wrap;gap:8px;margin-top:9px}
+.lpd2-pay img{height:24px;width:auto;border:1px solid var(--lp-line);border-radius:7px;padding:2px 6px;background:#fff}
+/* ليش تطمّن */
+.lpd2-why{display:grid;gap:10px;margin-top:18px}
+.lpd2-why div{background:var(--lp-primary-l);border-radius:16px;padding:14px}
+.lpd2-why b{display:block;font-size:15px;margin-bottom:3px}
+.lpd2-why span{display:block;font-size:13.5px;color:var(--lp-plum);line-height:1.65}
+/* الأسئلة */
+.lpd2-faq{margin-top:14px}
+.lpd2-q{background:#fff;border:1px solid var(--lp-line);border-radius:14px;padding:0 16px;margin-bottom:8px;transition:border-color .15s}
+.lpd2-q[open],.lpd2-q:hover{border-color:var(--lp-lav)}
+.lpd2-q summary{font-size:15px;padding:13px 0}
+.lpd2-q p{padding:0 0 16px !important;font-size:14px;color:var(--lp-plum);line-height:1.8}
+/* نقاط الكسر على عرض حاوية الوصف لا الشاشة، لأن عمود الوصف على الحاسب ~590px */
+@container (min-width:520px){
+  .lpd2-hero{padding:22px 20px 18px}
+  .lpd2-trust{grid-template-columns:repeat(4,1fr)}
+  .lpd2-nums{grid-template-columns:repeat(5,1fr)}
+  .lpd2-apps{grid-template-columns:repeat(2,1fr)}
+  .lpd2-app[open] ul{grid-template-columns:1fr 1fr;gap:6px 18px}
+  .lpd2-why{grid-template-columns:repeat(3,1fr)}
+}
+@container (min-width:760px){
+  .lpd2-steps{grid-template-columns:repeat(3,1fr)}
+}
+@container (max-width:519px){
+  .lpd2-strip img{width:auto;max-width:none;height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lpd2-app,.lpd2-q,.lpd2-app summary::after,.lpd2-q summary::after{transition:none}
+}
+
+/* إخفاء بطاقة «الطلب المباشر» (ليش تنتظر؟) في صفحة المنتج، 2026-11-14. الخاصية مطفأة من الإعدادات، وهذا احتياط لكاش سلة */
+salla-quick-order{display:none!important}
+/* ===== 2026-11-18: أنماط بلوكات «محتوى HTML» نُقلت هنا لأن مكوّن سلة الجديد يحذف <style> من البلوكات ===== */
+/* ---- بلوك 150133401: Hero performance v2 ---- */
+/* خط ثمانية الرقمي، وهو thmanyah Sans لا السيرف.
+   كل وزن هنا بـ !important لأن ثيم ملاك يحوي قاعدة كاسحة:
+   *,:after,:before{font-weight:inherit!important} */
+
+
+/* الباليتة والحشوة معلنتان هنا أيضاً كي يبقى البلوك مكتفياً بنفسه
+   لو تأخر ملف CSS. المحايدات مبرَّدة على صبغة الأساسي 249°.
+
+   ⚠︎ الحشوة العلوية 82px ليست فراغاً مرئياً: هيدر ملاك خارج التدفق
+   (‎absolute top-0‎) ولا يعوّضه الثيم بشيء، فأول ~53px منها يبتلعها
+   الهيدر ويبقى ~30px فراغاً مرئياً. خفضها يخفي البادج خلف الهيدر.
+   وارتفاع الهيدر ≈ ارتفاع اللوقو + 22px، فتغيير حجم اللوقو يوجب مراجعتها. */
+.lp-hero{--lp-ink:#191820;--lp-primary:#624be7;--lp-paper:#fbfbfe;--lp-plum:#3c315b;--lp-green:#2ec08b;--lp-rot-bg:var(--lp-primary);text-align:center;padding:clamp(82px,10vw,130px) 16px 0;font-family:var(--font-main)}
+.lp-hero *{box-sizing:border-box}
+
+/* ــــ البادج: دليل لا ادعاء ــــ
+   كان حبة سوداء صمّاء مساحتها 7345 بكسل، بينما حبر العنوان تحتها ~3000 —
+   أي أن التمهيد كان أثقل مما يمهّد له، وهو انقلاب في ترتيب الانتباه.
+   والنقطة الخضراء مستعارة من شارات «متصل الآن» ولا دلالة لها هنا.
+   صار: حبة بيضاء مرتفعة، والرقم وحده بالأساسي فيقود، وأيقونات التطبيقات
+   الحقيقية تحلّ محل النقطة فتُري ما كان يُقال.
+   ولم نملأه بالأساسي عمداً: زر الشراء تحته بنفس اللون والشكل الحبّي،
+   وبادج غير قابل للنقر يشبه الزر يخلق تردداً.
+   العرض المقيس على 375px: 192px = 51% بدل 216px = 58%. */
+.lp-eyebrow{display:inline-flex;align-items:center;gap:10px;
+ background:#fff;color:var(--lp-ink);border:1px solid rgba(60,49,91,.13);
+ border-radius:100px;padding-block:clamp(4px,1.2vw,5px);
+ padding-inline:clamp(5px,1.4vw,6px) clamp(12px,3.6vw,15px);
+ font-size:clamp(12px,3.2vw,13px);font-weight:500 !important;
+ box-shadow:0 1px 2px rgba(60,49,91,.06),0 4px 14px rgba(60,49,91,.05);
+ margin:0 0 clamp(22px,3.4vw,30px)}
+.lp-eyebrow b{font-weight:700 !important;color:var(--lp-primary);
+ font-variant-numeric:tabular-nums}
+
+/* كومة الأيقونات مقتطعة من شريط سلة نفسه المستعمل في الماركي أسفل،
+   فلا طلب شبكي إضافي ولا ربط بمصدر خارجي.
+   الشريط 2160×144، اثنتا عشرة أيقونة 144×144 بخطوة 180 (قِستها بكشف
+   الأعمدة الشفافة). لحجم S: العرض 15×S وموضع الأيقونة n = ‎-1.25×S×n‎.
+   ‎background-image‎ لا ‎<img>‎ لأن منقّي بلوكات الصفحة الرئيسية يحذف ‎src‎.
+
+   ⚠︎ التداخل 20% مقيس لا مختار: عند 34% يبتلع الواتساب اليوتيوب
+   فلا يبقى منه إلا شريحة، وعند 0% يصير صفاً جامداً لا يوحي بأن خلفه مزيداً.
+   والحلقة البيضاء 2px هي ما يفصل المتداخلات فلا تذوب في بعضها.
+   ⚠︎ والخمسة شعارات مسطّحة عمداً: جرّبتُ خلطها بأيقونات ألعاب مرسومة
+   لتدلّ على اتساع المكتبة، فصارت بقعاً طينية عند 22px. المسطّح وحده ينجو. */
+.lp-stack{display:flex;flex:none}
+.lp-stack i{--s:clamp(22px,5.8vw,24px);width:var(--s);height:var(--s);flex:none;
+ border-radius:5px;background-repeat:no-repeat;
+ background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);
+ background-size:calc(var(--s) * 15) var(--s);
+ box-shadow:0 0 0 2px #fff}
+.lp-stack i + i{margin-right:calc(var(--s) * -0.20)}
+.lp-stack i:nth-child(1){z-index:5;background-position:0 0}
+.lp-stack i:nth-child(2){z-index:4;background-position:calc(var(--s) * -1.25) 0}
+.lp-stack i:nth-child(3){z-index:3;background-position:calc(var(--s) * -2.5) 0}
+.lp-stack i:nth-child(4){z-index:2;background-position:calc(var(--s) * -3.75) 0}
+.lp-stack i:nth-child(5){z-index:1;background-position:calc(var(--s) * -5) 0}
+
+/* المحتوى الأساسي ظاهر فوراً، بلا تحريك دخول. */
+.lp-hero h2{margin:0;font-family:var(--lp-display);font-weight:900 !important;
+ font-feature-settings:'salt' 1;
+ font-size:clamp(30px,6.2vw,62px);line-height:1.2;letter-spacing:-.01em;color:var(--lp-ink);
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.06em .28em}
+/* ثيم ملاك يفرض a,p,span{font-family:var(--font-secondary)} فيسرق خط العرض
+   من أي span داخل عنوان. نعيده صراحةً وإلا رُسم العنوان بخط المتن. */
+.lp-hero h2 span{font-family:var(--lp-display)}
+
+/* ــــ تثبيت المستطيل في سطر ثانٍ ــــ
+   العرض المتاح يتبع vw وعرض الكلمة يتبع حجم الخط، فينشأ نطاق
+   تسع فيه بعض الكلمات السطر الأول ولا تسع أخرى، فيقفز المستطيل
+   صعوداً ونزولاً مع كل دورة فيهتز ارتفاع الصفحة كلها.
+   قِسته: 37.8px عند 440px (آيفون 16 برو ماكس) ،و 64px عند 820px (آيباد).
+   ولماذا 1200px وليس 1024: المطلوب لسطر واحد 990px مقيسة، وعند 1024px
+   المتاح 986 أي أقل بـ 4px فقط — هامش لا يوثق به لاختلاف شريط التمرير.
+   ⚠︎ إضافة أي كلمة أطول من «سناب شات» توجب إعادة حساب هذه النقطة. */
+@media (max-width:1199px){
+  .lp-hero h2{flex-direction:column;flex-wrap:nowrap}
+}
+
+/* مساحة ثابتة للكلمات، وتحريك على مستوى compositing فقط. */
+.lp-rot{display:inline-grid;grid-template-columns:minmax(0,1fr);overflow:hidden;
+ background:var(--lp-rot-bg);color:#fff;border-radius:.28em;
+ padding:.14em .45em .24em;line-height:1.28;
+ width:7.3em;max-width:100%;flex:none;isolation:isolate}
+.lp-rot > span{grid-area:1/1;white-space:nowrap;text-align:center;opacity:0;
+ animation:lp-word-v2 14.4s infinite both cubic-bezier(.16,1,.3,1)}
+.lp-rot > span:first-child{opacity:1;animation-delay:-.5s}
+.lp-rot > span:nth-child(2){animation-delay:1.9s}
+.lp-rot > span:nth-child(3){animation-delay:4.3s}
+.lp-rot > span:nth-child(4){animation-delay:6.7s}
+.lp-rot > span:nth-child(5){animation-delay:9.1s}
+.lp-rot > span:nth-child(6){animation-delay:11.5s}
+@keyframes lp-word-v2{
+ 0%{transform:translateY(110%);opacity:0}
+ 3.472%,12%{transform:translateY(0);opacity:1}
+ 16.667%,100%{transform:translateY(-110%);opacity:0}
+}
+
+/* نص بديل للقارئ الآلي يصف الكلمات المرئية المتحركة. */
+.lp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.lp-hero p.lp-sub{margin:clamp(18px,2.4vw,24px) auto 0;color:var(--lp-plum);max-width:48ch;font-size:clamp(15px,1.9vw,18px);line-height:1.75}
+.lp-cta{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,34px)}
+/* الأزرار على خط النص، فهي واجهة لا عنوان */
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-main);font-weight:600 !important;font-size:15.5px;border-radius:100px;min-height:48px;padding:12px 30px;text-decoration:none;border:1px solid transparent;transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lp-btn:hover{transform:scale(1.02)}
+/* الزر والمستطيل بالأساسي نفسه ونصهما أبيض (5.71).
+   الحبر على الأساسي 2.99 ولا يمر، فلا تضع نصاً داكناً فوقه. */
+.lp-1{background:var(--lp-primary);color:#fff}
+.lp-1:hover{color:#fff}
+.lp-2{background:#fff;color:var(--lp-ink);border-color:rgba(98,75,231,.30)}
+.lp-mq{direction:ltr;overflow:hidden;margin-top:clamp(36px,5vw,56px);
+ -webkit-mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%);
+ mask-image:linear-gradient(to left,transparent 0,#000 10%,#000 90%,transparent 100%)}
+/* أبعاد محجوزة، والخلفيات تتحرك على طبقة مستقلة بدل background-position. */
+.lp-row{--h:64px;--w:960px;height:var(--h);position:relative;overflow:hidden}
+.lp-row::before{content:"";position:absolute;top:0;left:0;height:100%;
+ width:calc(100% + var(--w));background-repeat:repeat-x;
+ background-size:var(--w) var(--h);background-position:left center;
+ background-image:url(https://cdn.salla.sa/GQyPw/qW8lbRERSMDzWBa1jOEzLdDG8MCHnMxbxiXF9ylO.png);
+ animation:lp-slide-v2 46s linear infinite}
+.lp-row+.lp-row{margin-top:14px}
+.lp-row+.lp-row::before{
+ background-image:url(https://cdn.salla.sa/GQyPw/F5gEnxu9j4dSxIkknrcRi7bcGKwxMLaDo5z3zI6T.png);
+ animation-direction:reverse;animation-duration:58s}
+.lp-mq:hover .lp-row::before{animation-play-state:paused}
+@keyframes lp-slide-v2{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--w)))}}
+@media (max-width:640px){.lp-row{--h:52px;--w:780px}.lp-row+.lp-row{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){
+ .lp-btn:hover{transform:none}
+ .lp-row::before{animation:none}
+ .lp-rot > span{animation:none;opacity:0}
+ .lp-rot > span:first-child{opacity:1;transform:none}
+}
+
+/* ---- بلوك 1188462395 ---- */
+/* رأس قسم «اختر اشتراكك». بلوك واحد يجمع الشارات والعنوان والسطر الفرعي،
+   بدل ثلاثة عناصر موزّعة على قسمين يفصلهما فراغ لا يمكن ضبطه. */
+.lp9{--i:#1c1c1c;--lav:#ab9ff2;--plum:#3c315b;--green:#2ec08b;--pink:#ffdadc;
+ --ln:rgba(28,28,28,.10);
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif;text-align:center;padding:0 16px}
+.lp9 *{box-sizing:border-box}
+.lp9-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 clamp(12px,2vw,18px)}
+.lp9-chip{display:inline-flex;align-items:center;gap:8px;border-radius:100px;
+ padding:7px 16px;font-size:12.5px;font-weight:600 !important;color:var(--i);
+ background:#fff;border:1px solid var(--ln);box-shadow:0 1px 2px rgba(28,28,28,.04)}
+.lp9-chip i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block;flex:none}
+.lp9-chip em{font-style:normal;opacity:.34;padding:0 1px}
+/* شارة التوفير: الايباد 50.5% والايفون 44.4%، فـ«حتى 50%» صادقة */
+.lp9-save{background:var(--pink);border-color:transparent;font-variant-numeric:tabular-nums}
+.lp9-h{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(28px,4.4vw,46px);line-height:1.2;letter-spacing:-.02em;margin:0;color:var(--i)}
+.lp9-s{margin:clamp(10px,1.6vw,14px) auto 0;max-width:44ch;color:var(--plum);
+ font-size:clamp(14.5px,1.7vw,16.5px);line-height:1.75}
+
+/* ---- بلوك 379664707 ---- */
+/* كل وزن بـ!important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp7{--i:#1c1c1c;--lav:#ab9ff2;--pap:#fffdf8;--plum:#3c315b;--yellow:#ffd13f;--g2:#d2d0cc;
+ --ln:rgba(28,28,28,.10);
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif}
+.lp7 *{box-sizing:border-box}
+.lp7-w{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.lp7-card{background:#fff;border:1px solid var(--ln);border-radius:24px;
+ padding:clamp(22px,3.6vw,40px)}
+.lp7-h{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(20px,2.8vw,28px);line-height:1.3;letter-spacing:-.02em;margin:0 0 6px;
+ color:var(--i);text-align:center}
+.lp7-s{margin:0 0 clamp(20px,3vw,28px);color:var(--plum);font-size:15px;line-height:1.7;text-align:center}
+.lp7-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;
+ background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.lp7-it{background:#fff;padding:16px 18px;display:flex;gap:11px;align-items:flex-start}
+.lp7-it i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--lav);
+ display:grid;place-items:center;margin-top:2px;font-style:normal}
+.lp7-it i::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--i);display:block}
+.lp7-it b{display:block;font-weight:600 !important;font-size:14.5px;color:var(--i);line-height:1.5}
+.lp7-it span{display:block;font-size:13px;color:var(--plum);line-height:1.6;margin-top:2px}
+.lp7-note{margin-top:16px;background:var(--plum);color:var(--pap);border-radius:16px;
+ padding:15px 20px;display:flex;justify-content:center;gap:9px;align-items:center}
+.lp7-note span{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--g2)}
+.lp7-note span i{width:5px;height:5px;border-radius:50%;background:var(--lav);flex:none;display:block}
+
+/* التقييم: العنصر الأبرز في القسم، نجوم ثم الرقم بخط العرض */
+.lp7-rate{margin-top:clamp(18px,2.6vw,24px);display:flex;flex-direction:column;
+ align-items:center;gap:6px}
+.lp7-stars{display:inline-flex;gap:3px;line-height:1}
+.lp7-stars svg{width:21px;height:21px;fill:var(--yellow)}
+/* الكسر يُكتب من اليسار كصيغة رقمية، وإلا ظهر «5/4.97» */
+.lp7-score{display:inline-flex;align-items:baseline;gap:2px;direction:ltr;
+ font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lp7-score b{font-family:var(--d);font-weight:900 !important;
+ font-size:clamp(34px,4.6vw,46px);line-height:1;color:var(--i)}
+.lp7-score em{font-style:normal;font-family:var(--d);font-weight:900 !important;
+ font-size:clamp(18px,2.4vw,24px);color:var(--plum);opacity:.55}
+
+/* ---- بلوك 990098979 ---- */
+/* كل وزن بـ!important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp4{--i:#1c1c1c;--pri:#624be7;--pri-l:#efedfd;--lav:#ab9ff2;--plum:#3c315b;--green:#2ec08b;--pink:#ffdadc;--yel:#ffd13f;
+ --ln:rgba(28,28,28,.10);--ln2:rgba(28,28,28,.17);
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif}
+.lp4 *{box-sizing:border-box}
+.lp4-w{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.lp4-h{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(23px,3.6vw,36px);line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;color:var(--i)}
+.lp4-s{margin:0 0 clamp(18px,3vw,28px);color:var(--plum);font-size:15.5px;line-height:1.7}
+.lp4-card{background:#fff;border:1px solid var(--ln);border-radius:24px;overflow:hidden;
+ display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch}
+.lp4-card + .lp4-card{margin-top:16px}
+
+/* الصورة خلفية لا وسم img، لأن سلة تُسقط src من وسوم الصور داخل بلوكات HTML.
+   ⚠︎ الروابط مثبّتة: صورة سناب من مستودع lastplus-assets، وصورة يودل من سلة. آخر تحديث: 2026-09-21. */
+.lp4-media{position:relative;overflow:hidden;background-color:var(--plum);
+ background-size:cover;background-position:center;background-repeat:no-repeat;
+ min-height:300px}
+.lp4-media .lp4-save{position:absolute;z-index:1;inset-block-end:14px;inset-inline-start:14px;margin:0}
+
+.lp4-body{padding:clamp(22px,3.2vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.lp4-chip{display:inline-flex;align-items:center;gap:7px;background:var(--pink);color:var(--i);
+ border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:600 !important;margin:0 0 13px}
+.lp4-chip.lp4-y{background:var(--yel)}
+.lp4-name{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(20px,2.8vw,28px);line-height:1.3;letter-spacing:-.02em;margin:0 0 10px;color:var(--i)}
+.lp4-desc{margin:0 0 16px;color:var(--plum);font-size:14.5px;line-height:1.8;max-width:52ch}
+.lp4-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.lp4-facts li{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);
+ border-radius:100px;padding:7px 14px;font-size:13px;color:var(--i);font-variant-numeric:tabular-nums}
+.lp4-facts b{font-weight:600 !important}
+.lp4-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+
+/* خيارات سناب بلس الثلاثة: حبّات تربط بكل منتج، والأسبوعي هو المختار */
+.lp4-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lp4-opts a{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--ln2);border-radius:14px;
+ padding:9px 14px;text-decoration:none;color:var(--i);font-size:13px;font-variant-numeric:tabular-nums;background:#fff}
+.lp4-opts a b{font-family:var(--d);font-weight:900 !important;font-size:20px;line-height:1;color:var(--i)}
+.lp4-opts a small{font-size:12px;color:var(--plum)}
+.lp4-opts a.lp4-on{border-color:var(--pri);background:var(--pri-l);box-shadow:0 0 0 1px var(--pri) inset}
+
+.lp4-price{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.lp4-now{font-family:var(--d);font-weight:900 !important;font-size:clamp(32px,4.4vw,42px);
+ line-height:1;letter-spacing:-.03em;color:var(--i);font-variant-numeric:tabular-nums;
+ white-space:nowrap}
+.lp4-unit{font-family:'PingARLT',system-ui,sans-serif;font-size:15px;
+ font-weight:400 !important;color:var(--plum)}
+.lp4-was{color:var(--plum);opacity:.7;font-size:16px;text-decoration:line-through;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp4-save{background:var(--green);color:var(--i);border-radius:100px;padding:6px 13px;
+ font-size:12.5px;font-weight:600 !important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp4-save.lp4-y{background:var(--yel)}
+.lp4-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--pri);
+ color:#fff;font-weight:600 !important;font-size:15.5px;border-radius:100px;min-height:50px;
+ padding:12px 30px;text-decoration:none;margin-top:auto;
+ transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lp4-btn:hover{transform:scale(1.02);color:#fff}
+@media (max-width:820px){
+  .lp4-card{grid-template-columns:1fr}
+  .lp4-media{min-height:0;height:230px}
+}
+@media (prefers-reduced-motion:reduce){.lp4-btn:hover{transform:none}}
+
+/* ---- بلوك 1723200557 ---- */
+/* كل وزن بـ!important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp5{--i:#1c1c1c;--lav:#ab9ff2;--plum:#3c315b;--pink:#ffdadc;--blue:#4a87f2;--org:#ff7243;
+ --yel:#ffd13f;--ln:rgba(28,28,28,.10);--ln2:rgba(28,28,28,.17);
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif;padding:clamp(28px,5vw,56px) 0}
+.lp5 *{box-sizing:border-box}
+.lp5-w{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.lp5-h{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(23px,3.6vw,36px);line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;color:var(--i)}
+.lp5-s{margin:0 0 clamp(18px,3vw,28px);color:var(--plum);font-size:15.5px;line-height:1.7}
+.lp5-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
+.lp5-c{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ln);
+ border-radius:22px;padding:22px;text-decoration:none;color:var(--i);
+ transition:border-color .18s ease,transform .18s cubic-bezier(.16,1,.3,1)}
+.lp5-c:hover{border-color:var(--ln2);transform:translateY(-2px);color:var(--i)}
+.lp5-plat{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:5px 12px;
+ font-size:12px;font-weight:600 !important;color:var(--i);align-self:flex-start;margin-bottom:14px}
+.lp5-ig{background:var(--pink)} .lp5-tw{background:var(--blue)} .lp5-tk{background:var(--yel)}
+.lp5-n{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px;color:var(--i)}
+.lp5-r{margin:0 0 16px;color:var(--plum);font-size:13.5px;line-height:1.6;
+ font-variant-numeric:tabular-nums}
+.lp5-p{margin-top:auto;display:flex;align-items:baseline;gap:6px;
+ border-top:1px solid var(--ln);padding-top:14px}
+.lp5-from{font-size:12.5px;color:var(--plum)}
+.lp5-v{font-family:var(--d);font-weight:900 !important;font-size:24px;letter-spacing:-.02em;
+ font-variant-numeric:tabular-nums;color:var(--i)}
+.lp5-u{font-size:13px;color:var(--plum)}
+.lp5-foot{display:flex;justify-content:center;margin-top:18px}
+.lp5-all{display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid var(--ln2);border-radius:100px;min-height:46px;padding:11px 26px;
+ font-size:15px;font-weight:600 !important;color:var(--i);text-decoration:none;background:#fff}
+.lp5-all:hover{color:var(--i);border-color:var(--i)}
+@media (prefers-reduced-motion:reduce){.lp5-c:hover{transform:none}}
+
+/* ---- بلوك 1933033600 ---- */
+/* كل وزن بـ !important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp3{--i:#1c1c1c;--plum:#3c315b;--ln:rgba(28,28,28,.10);
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif;padding:0}
+.lp3 *{box-sizing:border-box}
+.lp3-w{width:min(860px,calc(100% - 32px));margin-inline:auto}
+/* نص سيو فقط: يبقى للمحركات ولا يُرى ولا يشغل مساحة */
+.lp-sr{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}
+
+/* ---- بلوك 41890351 ---- */
+/* كل وزن بـ!important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp6{--i:#1c1c1c;--lav:#ab9ff2;--plum:#3c315b;
+ --d:'Thmanyah Sans','PingARLT',system-ui,sans-serif;
+ font-family:'PingARLT',system-ui,sans-serif;
+ text-align:center;padding:clamp(48px,9vw,120px) 16px clamp(30px,5vw,60px)}
+.lp6 *{box-sizing:border-box}
+.lp6-w{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.lp6-h{font-family:var(--d);font-weight:900 !important;font-feature-settings:'salt' 1;
+ font-size:clamp(28px,6.2vw,68px);line-height:1.15;letter-spacing:-.025em;margin:0;color:var(--i);
+ text-wrap:balance}
+/* عنقود التطبيقات بعد كلمة بلس، وحلقته بلون الأرضية الجديدة ‎#fcfbff */
+.lp6-apps{display:inline-block;height:.86em;width:auto;vertical-align:-.17em;
+ margin-inline-start:.22em;filter:drop-shadow(0 8px 20px rgba(20,14,38,.24))}
+.lp6-s{margin:clamp(14px,2.2vw,20px) auto 0;max-width:44ch;color:var(--plum);
+ font-size:clamp(15px,1.9vw,17px);line-height:1.75}
+.lp6-cta{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:clamp(22px,3.2vw,30px)}
+.lp6-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ font-weight:600 !important;font-size:15.5px;
+ border-radius:100px;min-height:52px;padding:13px 13px 13px 30px;
+ text-decoration:none;border:1px solid transparent;
+ transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lp6-btn:hover{transform:scale(1.02)}
+.lp6-1{background:var(--lav);color:var(--i)} .lp6-1:hover{color:var(--i)}
+.lp6-2{background:#fff;color:var(--i);border-color:rgba(28,28,28,.16)}
+.lp6-2:hover{color:var(--i)}
+.lp6-arw{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+ background:rgba(28,28,28,.16);transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lp6-2 .lp6-arw{background:rgba(28,28,28,.09)}
+.lp6-arw svg{width:14px;height:14px}
+.lp6-btn:hover .lp6-arw{transform:translateX(-2px)}
+.lp6-btn:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lp6-btn:hover,.lp6-btn:hover .lp6-arw{transform:none}}
+
+/* ---- بلوك 1308409999 ---- */
+/* lp10: تذييل لاست بلس. كل وزن بـ!important لأن ثيم ملاك يحوي *,:after,:before{font-weight:inherit!important} */
+.lp10{--i:#191820;--plum:#3c315b;--p:#624be7;font-family:'PingARLT',system-ui,sans-serif;text-align:center;padding:clamp(16px,2.5vw,32px) 16px 0}
+.lp10 *{box-sizing:border-box}
+.s-block:has(.lp10){padding-bottom:0 !important}
+.lp10-links{display:flex;justify-content:center;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.lp10-links li{list-style:none;margin:0}
+.lp10-links a{color:var(--i);font-size:15px;font-weight:500 !important;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(60,49,91,.35);transition:color .15s,text-decoration-color .15s}
+.lp10-links a:hover{color:var(--p);text-decoration-color:var(--p)}
+.lp10-meta{margin:clamp(12px,1.6vw,18px) 0 0;color:var(--plum);font-size:13px;line-height:1.8}
+.lp10-meta a{color:var(--plum);text-decoration:none}
+.lp10-meta a:hover{color:var(--p)}
+/* تذييل الثيم: نخفي الوسط ورابط الأعلى، ونبقي شريط الدفع والحقوق، ثم العلامة الكلمية الشبحية آخر شيء بتدرج يتلاشى للأسفل */
+.store-footer{border-top:0 !important;background:transparent !important;position:relative;overflow:hidden;margin-top:0 !important}
+.store-footer__inner{padding-top:0 !important;padding-bottom:0 !important}
+.store-footer .to-top,.store-footer .footer-middle{display:none !important}
+.store-footer .footer-bottom{padding:clamp(14px,2vw,22px) 0 0 !important;justify-content:center !important;gap:8px !important;flex-direction:column !important;border-top:0 !important}
+.store-footer .copyrights{font-size:12px !important;opacity:.7 !important}
+.store-footer .copyrights p{margin:0 !important}
+.store-footer::after{content:"";display:block;width:min(100%,1500px);aspect-ratio:1440/339;margin:clamp(-40px,-2vw,-8px) auto 0;transform:translateY(34%);opacity:.09;background:url(https://cdn.jsdelivr.net/gh/RK3Dev/lastplus-assets@main/logo-last.png) center top / contain no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 28%,rgba(0,0,0,0) 72%);mask-image:linear-gradient(to bottom,#000 0%,#000 28%,rgba(0,0,0,0) 72%);pointer-events:none}
+/* نص «كيف تختار اشتراك برامج بلس؟» يبقى للمحركات فقط */
+section[component-id="1224488419"]{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}
+/* أقسام سلة الشخصية للمسجّلين (اطلبها مجددا، منتجات على ذوقك) تكسر الصفحة، نخفيها وغلافاتها */
+#reorder-section,.s-block--bundle-personalized-shoppers-who-bought,section.s-block.container:has(salla-custom-component[component-name="personalized-shoppers-who-bought"]),section.s-block.container:has(.s-block--bundle-personalized-shoppers-who-bought){display:none !important}
+@media (max-width:640px){.lp10-links{gap:14px 22px} .lp10-links a{font-size:14px} .store-footer::after{width:112%;margin-top:-6px;transform:translateY(30%);opacity:.1}}
+/* ===== 2026-11-18: شريط الشراء في صفحة المنتج: زران فقط (أضف إلى السلة + Apple Pay)، بلا كمية ===== */
+.sticky-product-bar .sticky-product-bar__quantity{display:none!important}
+.sticky-product-bar salla-add-product-button.s-add-product-button-with-apple-pay salla-mini-checkout-widget{display:none!important}
+.sticky-product-bar salla-add-product-button:not(.s-add-product-button-with-apple-pay) salla-quick-buy{display:none!important}
+.sticky-product-bar salla-add-product-button{display:flex!important;flex-direction:row!important;gap:10px!important;align-items:stretch!important;width:100%!important}
+.sticky-product-bar salla-add-product-button>.s-add-product-button-main,.sticky-product-bar salla-add-product-button>salla-quick-buy{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important}
+.sticky-product-bar .s-add-product-button-main{display:flex!important;gap:10px!important}
+.sticky-product-bar .s-add-product-button-main>salla-button,.sticky-product-bar .s-add-product-button-main>salla-mini-checkout-widget{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important}
+.sticky-product-bar .s-add-product-button-main>salla-button button{width:100%!important;height:50px!important;border-radius:14px!important}
+.sticky-product-bar .s-add-product-button-main .s-button-text svg{display:none!important}
+.sticky-product-bar .s-add-product-button-sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;margin:0!important;padding:0!important;overflow:visible!important;white-space:nowrap!important;font-size:16px!important;font-weight:700!important;line-height:1!important;border:0!important}
+.sticky-product-bar salla-quick-buy apple-pay-button{display:block!important;width:100%!important;position:relative!important;--apple-pay-button-width:100%;--apple-pay-button-height:50px;--apple-pay-button-box-sizing:border-box;--apple-pay-button-border-radius:14px;--apple-pay-button-padding:8px calc(50% + 7px) 8px max(0px,calc(50% - 87px))}
+.sticky-product-bar salla-quick-buy apple-pay-button::before{content:"شراء باستخدام";position:absolute;top:0;bottom:0;right:calc(50% - 67px);display:flex;align-items:center;color:#fff;font-size:14px!important;font-weight:700!important;z-index:1;pointer-events:none;white-space:nowrap;line-height:1}
+
+/* ===== LastPlus Performance V4: reserve space before HTML hydration =====
+   Measured at section width 324px: hero 698px, subscription intro 254px.
+   Wider viewport values are conservative estimates, not measured heights.
+   Minimums allow content to expand; no clipping or fixed height. */
+section[component-id="150133401"],
+section[component-id="1188462395"] {
+  box-sizing: border-box;
+}
+@media (max-width: 359px) {
+  section[component-id="150133401"] { min-height: 698px; }
+  section[component-id="1188462395"] { min-height: 254px; }
+}
+@media (min-width: 360px) and (max-width: 640px) {
+  section[component-id="150133401"] {
+    min-height: clamp(600px, calc(892px - 60vw), 698px);
+  }
+  section[component-id="1188462395"] { min-height: 190px; }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+  section[component-id="150133401"] { min-height: 630px; }
+  section[component-id="1188462395"] { min-height: 170px; }
+}
+@media (min-width: 1200px) {
+  section[component-id="150133401"] { min-height: 680px; }
+  section[component-id="1188462395"] { min-height: 170px; }
+}
+
+/* =====================================================================
+   المرحلة 1 (2026-12-04): خط نص واحد.
+   خط النص الفعلي في المتجر هو PingARLT، يحمّله الثيم دائماً من cdn.salla.network.
+   أُزيل استدعاء IBM Plex من Google Fonts، ويبقى Thmanyah Sans للعناوين.
+   بلوكات HTML في الرئيسية تحمل <style> خاصاً بها يذكر IBM Plex ويأتي بعد هذا الملف،
+   فنثبّت خط النص ومتغيّر العرض فيها بـ!important. لا أثر على الأوزان.
+   ===================================================================== */
+.lp3,.lp4,.lp5,.lp6,.lp7,.lp9,.lp10,.lp4-unit{font-family:'PingARLT',system-ui,sans-serif !important}
+.lp3,.lp4,.lp5,.lp6,.lp7,.lp9{--d:'Thmanyah Sans','PingARLT',system-ui,sans-serif !important}
