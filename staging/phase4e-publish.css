@@ -1078,7 +1078,7 @@ salla-products-list[source-value="487201302"] .s-products-list-wrapper:empty{pad
 @font-face{font-family:'LP FB DejaVu';src:local('DejaVu Sans'),local('DejaVuSans');size-adjust:94.53%;ascent-override:132.23%;descent-override:63.47%;line-gap-override:0%}
 @font-face{font-family:'LP FB Tahoma';src:local('Tahoma');size-adjust:95.75%;ascent-override:130.55%;descent-override:62.66%;line-gap-override:0%}
 @font-face{font-family:'LP FB Arial';src:local('Arial'),local('ArialMT');size-adjust:123.72%;ascent-override:101.03%;descent-override:48.50%;line-gap-override:0%}
-.s-block.lp-h,.s-block.lp-h *{font-family:'PingARLT','LP FB SF','LP FB Geeza','LP FB Naskh','LP FB NotoSans','LP FB DejaVu','LP FB Tahoma','LP FB Arial',system-ui,sans-serif !important}
+.lp-h .banner-square,.lp-h .banner-square *,.lp-h .s-block__title p{font-family:'PingARLT','LP FB SF','LP FB Geeza','LP FB Naskh','LP FB NotoSans','LP FB DejaVu','LP FB Tahoma','LP FB Arial',system-ui,sans-serif !important}
 .lp-h .lp-h-b1 .btn,.lp-h .lp-h-b2 .btn{display:inline-flex !important;align-items:center;justify-content:center;margin:0 !important;
  font-family:var(--font-main);font-weight:600 !important;font-size:15.5px;line-height:26px;
  border-radius:100px !important;min-height:48px;padding:12px 30px !important;text-decoration:none;
