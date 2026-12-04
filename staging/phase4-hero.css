@@ -47,22 +47,23 @@
  font-family:var(--lp-display);font-weight:900 !important;font-feature-settings:'salt' 1;
  font-size:var(--fs);line-height:1.66;letter-spacing:-.01em;
  animation:lp-h-rot 14.4s cubic-bezier(.16,1,.3,1) infinite}
-/* كل كلمة 2.4s: ثبات 1.228s، خروج 0.672s، دخول التالية 0.5s. الإزاحة بأسطر الشريط. */
+/* كل كلمة 2.4s: ثبات 1.228s، خروج 0.672s، دخول التالية 0.5s. الشريط 13 سطراً (7 كلمات و6 فراغات)، فالسطر = 1/13 من ارتفاعه. */
 @keyframes lp-h-rot{
  0%,8.528%{transform:translateY(0)}
- 13.194%{transform:translateY(-8.3333%)}
- 16.667%,25.194%{transform:translateY(-16.6667%)}
- 29.861%{transform:translateY(-25%)}
- 33.333%,41.861%{transform:translateY(-33.3333%)}
- 46.528%{transform:translateY(-41.6667%)}
- 50%,58.528%{transform:translateY(-50%)}
- 63.194%{transform:translateY(-58.3333%)}
- 66.667%,75.194%{transform:translateY(-66.6667%)}
- 79.861%{transform:translateY(-75%)}
- 83.333%,91.861%{transform:translateY(-83.3333%)}
- 96.528%{transform:translateY(-91.6667%)}
- 100%{transform:translateY(-100%)}
+ 13.194%{transform:translateY(-7.6923%)}
+ 16.667%,25.194%{transform:translateY(-15.3846%)}
+ 29.861%{transform:translateY(-23.0769%)}
+ 33.333%,41.861%{transform:translateY(-30.7692%)}
+ 46.528%{transform:translateY(-38.4615%)}
+ 50%,58.528%{transform:translateY(-46.1538%)}
+ 63.194%{transform:translateY(-53.8462%)}
+ 66.667%,75.194%{transform:translateY(-61.5385%)}
+ 79.861%{transform:translateY(-69.2308%)}
+ 83.333%,91.861%{transform:translateY(-76.9231%)}
+ 96.528%{transform:translateY(-84.6154%)}
+ 100%{transform:translateY(-92.3077%)}
 }
+
 
 /* ـــ البادج ـــ */
 .lp-h .s-block__title > div > p{grid-row:1;width:auto !important;
